@@ -1,0 +1,7 @@
+name: ShivamSignUtils
+main: me.shivamcode.shivamplugin.ShivamSignUtils
+author: shivamCode
+description: Sign
+version: 1.0
+commands:
+  setline:

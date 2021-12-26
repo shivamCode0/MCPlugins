@@ -1,0 +1,9 @@
+rtpworlds:
+  world:
+    enabled: true
+    minx: -1500
+    maxx: 1500
+    minz: -1500
+    maxz: 1500
+    maxtries: 10
+    cooldown: 60

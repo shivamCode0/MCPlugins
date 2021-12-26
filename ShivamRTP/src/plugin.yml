@@ -1,0 +1,10 @@
+name: RandomTP
+main: me.shivamCode.rtp.Main
+author: shivamCode
+description: RandomTP Plugin
+version: 1.0
+
+commands:
+  rtp:
+    aliases: [wild, randomtp, wildtp]
+    description: Randomly teleports you to a safe location

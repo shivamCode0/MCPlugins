@@ -1,0 +1,22 @@
+name: DisplayName
+main: me.shivamCode.Main
+author: shivamCode
+description: Set your display name!
+version: 2.0
+
+commands:
+  displaynamehelp:
+    aliases: [nickhelp, displayhelp, namehelp, nicknamehelp, helpnickname, helpdisplayname, helpname, helpnick, fakenamehelp, namefakehelp]
+    description: Get the up-to-date info on DisplayName
+  displayname:
+    usage: /displayname <displayname>
+    description: Set your nickname
+    aliases: [nick, nickname, name, displaynick, playername, fakename]
+  resetname:
+    usage: /resetname [player]
+    description: Reset your nickname or optionally, another player's nickname
+    aliases: [displayreset, resetnick, nickreset, resetfakename, resetdisplayname, resetnickname, resetplayername]
+  displaynameplayer:
+    usage: /displaynameplayer
+    description: Set another person's nickname
+    aliases: [nickplayer, nicknameplayer, nameplayer, displaynickplayer, fakenameplayer, nickother, nicknameother, nameother, displaynickother, fakenameother, nickotherplayer, nicknameotherplayer, nameotherplayer, displaynickotherplayer, fakenameotherplayer]

@@ -1,0 +1,12 @@
+name: LuckPermsCommandAddon
+main: me.shivamCode.lpca.Main
+author: shivamCode
+description: Spawn
+version: 1.0
+depend: [LuckPerms]
+
+commands:
+  rankset:
+  rankadd:
+  rankremove:
+  ping:

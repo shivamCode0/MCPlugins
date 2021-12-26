@@ -1,0 +1,11 @@
+name: Fly
+main: me.shivamCode.Fly
+author: shivamCode
+description: Set players ability to fly!
+version: 1.0
+
+commands:
+   fly:
+        usage: /fly [player]
+        description: Fly toggle!
+        aliases: [togglefly, flytoggle, flying]

@@ -1,0 +1,14 @@
+name: ShivamSpawn
+main: me.shivamcode.shivamplugin.ShivamSpawn
+author: shivamCode
+description: Spawn
+version: 1.0
+commands:
+  spawn:
+  setspawn:
+  alleffects:
+  firework:
+    aliases: [fw]
+permissions:
+  shivam.alle:
+    default: op

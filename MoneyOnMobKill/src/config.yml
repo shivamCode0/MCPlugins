@@ -1,0 +1,10 @@
+# ###################################################################
+#                                                                   #
+#                     Money on mob kill                             #
+#                     by ShivamCode                                 #
+#                                                                   #
+# ###################################################################
+
+#Give the specified amount of money on mob kill in these worlds
+moneyworlds: 
+  exampleworld: 1 #Gives $1 on every mob kill in exampleworld

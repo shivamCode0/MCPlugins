@@ -1,0 +1,10 @@
+name: BlockHack
+main: me.shivamcode.blockhack.BlockHackMain
+author: shivamCode
+description: BlockHack
+version: 1.0
+
+commands:
+  blockhacktoggle:
+    aliases: []
+  blockhackers:

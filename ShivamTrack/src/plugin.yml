@@ -1,0 +1,10 @@
+name: CompassTrack
+main: me.shivamCode.compasstrack.Main
+author: shivamCode
+description: Track people with a compass.
+version: 1.0
+
+commands:
+  track:
+    description: Use this command to track a player.
+    aliases: [compasstrack, ctrack, trackcompass, trackplayer]

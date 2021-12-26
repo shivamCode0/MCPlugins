@@ -1,0 +1,6 @@
+name: MoneyOnMobKill
+main: me.shivamcode.momk.Main
+author: shivamCode
+description: Get money on mob kill
+depend: [Vault]
+version: 1.0

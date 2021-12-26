@@ -1,0 +1,9 @@
+name: ShivamLimit
+main: me.shivamcode.shivamplugin.ShivamLimit
+author: shivamCode
+description: Limit
+version: 1.0
+api-version: 1.15
+permissions:
+  shivamlimit.nolimit:
+    default: op

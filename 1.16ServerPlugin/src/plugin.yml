@@ -1,0 +1,6 @@
+name: 1.16ServerPlugin
+main: me.shivamCode.plugin.Main
+author: shivamCode
+description: plugin
+version: 1.0
+depend: [ProtocolLib, SuperVanish, Vault]

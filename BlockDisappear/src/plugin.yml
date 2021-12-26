@@ -1,0 +1,10 @@
+name: BlockDisappear
+main: me.shivamcode.blockdisappear.BlockDisappearMain
+author: shivamCode
+description: BlockDisappear
+version: 1.0
+
+commands:
+  blockdisappeartoggle:
+    aliases: []
+  blockdisappearers:

@@ -1,0 +1,5 @@
+name: ChatFilter
+main: me.shivamcode.chatfilter.ChatFilter
+author: shivamCode
+description: chat filter
+version: 1.0
