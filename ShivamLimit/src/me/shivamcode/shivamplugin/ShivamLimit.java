@@ -12,28 +12,47 @@ import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.plugin.java.JavaPlugin;
+
 @SuppressWarnings("deprecation")
 public class ShivamLimit extends JavaPlugin implements Listener {
-	
-	public List<Material> limitedBlocks = Arrays.asList(Material.COMMAND_BLOCK, Material.REPEATING_COMMAND_BLOCK, Material.CHAIN_COMMAND_BLOCK, Material.LEGACY_COMMAND, Material.LEGACY_COMMAND_CHAIN,Material.LEGACY_COMMAND_REPEATING);
+
+	public List<Material> limitedBlocks = Arrays.asList(Material.COMMAND_BLOCK, Material.REPEATING_COMMAND_BLOCK,
+			Material.CHAIN_COMMAND_BLOCK, Material.LEGACY_COMMAND, Material.LEGACY_COMMAND_CHAIN,
+			Material.LEGACY_COMMAND_REPEATING);
+
 	public void onEnable() {
 		Bukkit.getPluginManager().registerEvents(this, this);
 		getConfig().options().copyDefaults(true);
-        saveConfig();
+		saveConfig();
 	}
-	@EventHandler public void on(BlockPlaceEvent e) {
+
+	@EventHandler
+	public void on(BlockPlaceEvent e) {
 		Player p = e.getPlayer();
-		if (p.hasPermission("shivamlimit.nolimit")) return;
-		for (Material m : limitedBlocks) if (e.getBlock().getType().equals(m)) e.setCancelled(true);
+		if (p.hasPermission("shivamlimit.nolimit"))
+			return;
+		for (Material m : limitedBlocks)
+			if (e.getBlock().getType().equals(m))
+				e.setCancelled(true);
 	}
-	@EventHandler public void on(BlockBreakEvent e) {
+
+	@EventHandler
+	public void on(BlockBreakEvent e) {
 		Player p = e.getPlayer();
-		if (p.hasPermission("shivamlimit.nolimit")) return;
-		for (Material m : limitedBlocks) if (e.getBlock().getType().equals(m)) e.setCancelled(true);
+		if (p.hasPermission("shivamlimit.nolimit"))
+			return;
+		for (Material m : limitedBlocks)
+			if (e.getBlock().getType().equals(m))
+				e.setCancelled(true);
 	}
-	@EventHandler public void on(PlayerInteractEvent e) {
+
+	@EventHandler
+	public void on(PlayerInteractEvent e) {
 		Player p = e.getPlayer();
-		if (p.hasPermission("shivamlimit.nolimit")) return;
-		for (Material m : limitedBlocks) if (e.getClickedBlock() != null && e.getClickedBlock().getType().equals(m)) e.setCancelled(true);
+		if (p.hasPermission("shivamlimit.nolimit"))
+			return;
+		for (Material m : limitedBlocks)
+			if (e.getClickedBlock() != null && e.getClickedBlock().getType().equals(m))
+				e.setCancelled(true);
 	}
 }

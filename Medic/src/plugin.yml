@@ -2,7 +2,9 @@ name: Medic
 main: me.shivamcode.medic.Medic
 author: shivamCode
 description: Set health, hunger, and saturation of any player using this extensive plugin!
-version: 2.1
+version: 2.0.0
+website: https://dev.bukkit.org/projects/medic-1
+api-version: 1.17
 
 commands:
   heal:
@@ -37,8 +39,8 @@ commands:
     permission: medic.help
   healthinfo:
     usage: /healthinfo <player>
-    description: Shows the health and hunger info for a specified player
-    aliases: [hinfo, health, playerhealthinfo]
+    description: Shows the health, hunger, and saturation info for a specified player
+    aliases: [health, playerhealthinfo, healthreport, medicalreport, healthstats, med]
     permission: medic.healthinfo      
 permissions:
   medic.healthinfo:

@@ -63,7 +63,7 @@ public class ShivamGrapple extends JavaPlugin implements Listener {
 //		p.sendMessage("Power: " + power);
 		if (onCooldown.contains(p)) {
 			p.sendMessage("§cThe grappling hook is on a cooldown of "
-					+ (Math.round(((double) cooldown / 20d) * 100.0) / 100.0) + " seconds. §8(7)");
+					+ (Math.round(((double) cooldown / 20d) * 100.0) / 100.0) + " seconds.");
 			e.setCancelled(true);
 			return;
 		}
