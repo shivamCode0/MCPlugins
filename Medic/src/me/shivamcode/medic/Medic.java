@@ -13,7 +13,7 @@ import org.bukkit.potion.PotionEffect;
 
 public class Medic extends JavaPlugin implements Listener {
 	public static boolean DEBUG_MODE = false;
-	String version = "v0.0.0";
+	String version = "0.0.0";
 
 	String suffix = ChatColor.DARK_GRAY + " (Medic " + version + ")";
 
@@ -42,7 +42,7 @@ public class Medic extends JavaPlugin implements Listener {
 				sender.sendMessage(ChatColor.AQUA + "/sethunger <player> <hunger>");
 				sender.sendMessage(ChatColor.AQUA + "/setsaturation <player> <saturation>");
 				sender.sendMessage(ChatColor.AQUA + "/setmaxhealth <player> <maxhealth>");
-				sender.sendMessage(ChatColor.DARK_AQUA + "Medic v" + version + " plugin made by shivamCode");
+				sender.sendMessage(ChatColor.DARK_AQUA + "Medic" + version + " plugin made by shivamCode");
 				Util.sendDividingBar(sender);
 			}
 		} else if (cmd.getName().equalsIgnoreCase("heal")) {
@@ -55,48 +55,42 @@ public class Medic extends JavaPlugin implements Listener {
 				else {
 
 					Player t = null;
-					if (args.length == 1)
-						t = Bukkit.getServer().getPlayer(args[0]);
+					if (args.length == 1) t = Bukkit.getServer().getPlayer(args[0]);
 
-					if (t == null)
+					if (t == null) try {
+						t = (Player) sender;
 						try {
-							t = (Player) sender;
+							double health = t.getHealth();
+							if (health == 0) throw new Exception(ChatColor.DARK_RED + t.getDisplayName() + " is dead.");
+							double maxHealth = Util.getMaxHealth(t);
+							final double amount = maxHealth - health;
+							final EntityRegainHealthEvent erhe = new EntityRegainHealthEvent(t, amount,
+									RegainReason.CUSTOM);
+							getServer().getPluginManager().callEvent(erhe);
+							if (erhe.isCancelled()) return true;
+
+							double newAmount = t.getHealth() + erhe.getAmount();
+							if (newAmount > maxHealth) newAmount = maxHealth;
+
+							t.setHealth(newAmount);
+							t.setFoodLevel(20);
+							t.setSaturation(20);
 							try {
-								double health = t.getHealth();
-								if (health == 0)
-									throw new Exception(ChatColor.DARK_RED + t.getDisplayName() + " is dead.");
-								double maxHealth = Util.getMaxHealth(t);
-								final double amount = maxHealth - health;
-								final EntityRegainHealthEvent erhe = new EntityRegainHealthEvent(t, amount,
-										RegainReason.CUSTOM);
-								getServer().getPluginManager().callEvent(erhe);
-								if (erhe.isCancelled())
-									return true;
-
-								double newAmount = t.getHealth() + erhe.getAmount();
-								if (newAmount > maxHealth)
-									newAmount = maxHealth;
-
-								t.setHealth(newAmount);
-								t.setFoodLevel(20);
-								t.setSaturation(20);
-								try {
-									t.setArrowsInBody(0);
-								} catch (NoSuchMethodError e) {
-								}
-								t.setFireTicks(0);
-								for (final PotionEffect effect : t.getActivePotionEffects())
-									t.removePotionEffect(effect.getType());
-
-								sender.sendMessage(ChatColor.GREEN + "Healed " + t.getDisplayName());
-							} catch (Exception e) {
-								sender.sendMessage(ChatColor.RED + "Usage: " + e.toString() + suffix);
+								t.setArrowsInBody(0);
+							} catch (NoSuchMethodError e) {
 							}
+							t.setFireTicks(0);
+							for (final PotionEffect effect : t.getActivePotionEffects())
+								t.removePotionEffect(effect.getType());
+
+							sender.sendMessage(ChatColor.GREEN + "Healed " + t.getDisplayName());
 						} catch (Exception e) {
-							if (DEBUG_MODE)
-								Bukkit.getLogger().warning(e.toString());
-							sender.sendMessage(e.toString());
+							sender.sendMessage(ChatColor.RED + "Usage: " + e.toString() + suffix);
 						}
+					} catch (Exception e) {
+						if (DEBUG_MODE) Bukkit.getLogger().warning(e.toString());
+						sender.sendMessage(e.toString());
+					}
 				}
 			}
 		} else if (cmd.getName().equalsIgnoreCase("healthinfo")) {
@@ -141,8 +135,7 @@ public class Medic extends JavaPlugin implements Listener {
 								ChatColor.GREEN + "Set " + target.getDisplayName() + "'s health to " + args[1]);
 						return true;
 					} catch (Exception e) {
-						if (DEBUG_MODE)
-							Bukkit.getLogger().warning(e.toString());
+						if (DEBUG_MODE) Bukkit.getLogger().warning(e.toString());
 						sender.sendMessage(ChatColor.RED + target.getDisplayName() + ChatColor.RED + " can only have "
 								+ Util.round(Util.getMaxHealth(target))
 								+ " health points! Usually a player has 20 health (10 hearts). One heart is 2 health points!");
@@ -167,8 +160,7 @@ public class Medic extends JavaPlugin implements Listener {
 								ChatColor.GREEN + "Set " + t.getDisplayName() + "'s max health to " + args[1]);
 						return true;
 					} catch (Exception e) {
-						if (DEBUG_MODE)
-							Bukkit.getLogger().warning(e.toString());
+						if (DEBUG_MODE) Bukkit.getLogger().warning(e.toString());
 						sender.sendMessage(ChatColor.RED + "Error: " + ChatColor.RED + e.toString());
 					}
 				}
@@ -191,8 +183,7 @@ public class Medic extends JavaPlugin implements Listener {
 								ChatColor.GREEN + "Set " + target.getDisplayName() + "'s hunger level to " + args[1]);
 						return true;
 					} catch (Exception e) {
-						if (DEBUG_MODE)
-							Bukkit.getLogger().warning(e.toString());
+						if (DEBUG_MODE) Bukkit.getLogger().warning(e.toString());
 						sender.sendMessage(ChatColor.RED + target.getDisplayName() + ChatColor.RED
 								+ " cannot have that much hunger! Usually a player has 20 hunger (10 bars) One hunger bar is equal to 2 hunger points!");
 					}
@@ -218,8 +209,7 @@ public class Medic extends JavaPlugin implements Listener {
 						return true;
 					} catch (Exception e) {
 						e.printStackTrace();
-						if (DEBUG_MODE)
-							Bukkit.getLogger().warning(e.toString());
+						if (DEBUG_MODE) Bukkit.getLogger().warning(e.toString());
 						sender.sendMessage(ChatColor.RED + target.getDisplayName() + ChatColor.RED
 								+ " cannot have that much saturation! Usually a player has 20 saturation.");
 					}

@@ -43,6 +43,9 @@ commands:
     aliases: [health, playerhealthinfo, healthreport, medicalreport, healthstats, med]
     permission: medic.healthinfo      
 permissions:
+  medic.heal:
+    description: Use the /heal command
+    default: op
   medic.healthinfo:
     description: Use the /healthinfo command
     default: op

@@ -2,7 +2,6 @@ package me.shivamcode.medic;
 
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
-import org.bukkit.attribute.Attribute;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
@@ -45,8 +44,7 @@ public class Util {
 		try {
 			return p.getAttribute(Attribute.GENERIC_MAX_HEALTH).getValue();
 		} catch (NoClassDefFoundError err) {
-			if (Medic.DEBUG_MODE)
-				Bukkit.getLogger().info("Using deprecated getMaxHealth");
+			if (Medic.DEBUG_MODE) Bukkit.getLogger().info("Using deprecated getMaxHealth");
 			return p.getMaxHealth();
 		} catch (Exception | Error err) {
 			err.printStackTrace();
@@ -60,8 +58,7 @@ public class Util {
 		try {
 			p.getAttribute(Attribute.GENERIC_MAX_HEALTH).setBaseValue(d);
 		} catch (NoClassDefFoundError err) {
-			if (Medic.DEBUG_MODE)
-				Bukkit.getLogger().info("Using deprecated setMaxHealth");
+			if (Medic.DEBUG_MODE) Bukkit.getLogger().info("Using deprecated setMaxHealth");
 			p.setMaxHealth(d);
 		} catch (Exception | Error err) {
 			err.printStackTrace();

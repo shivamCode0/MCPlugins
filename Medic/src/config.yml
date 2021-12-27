@@ -2,6 +2,7 @@
 
 # Operators automatically have these permissions. To give them all permissions to all commands, Do /op <player>
 
+# medic.heal for command /heal 
 # medic.healthinfo for command /healthinfo 
 # medic.sethealth for command sethealth
 # medic.sethunger for command /sethealth
