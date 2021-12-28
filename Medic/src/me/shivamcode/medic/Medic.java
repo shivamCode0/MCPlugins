@@ -42,7 +42,7 @@ public class Medic extends JavaPlugin implements Listener {
 				sender.sendMessage(ChatColor.AQUA + "/sethunger <player> <hunger>");
 				sender.sendMessage(ChatColor.AQUA + "/setsaturation <player> <saturation>");
 				sender.sendMessage(ChatColor.AQUA + "/setmaxhealth <player> <maxhealth>");
-				sender.sendMessage(ChatColor.DARK_AQUA + "Medic" + version + " plugin made by shivamCode");
+				sender.sendMessage(ChatColor.DARK_AQUA + "Medic " + version + " plugin made by shivamCode");
 				Util.sendDividingBar(sender);
 			}
 		} else if (cmd.getName().equalsIgnoreCase("heal")) {

@@ -2,6 +2,7 @@ package me.shivamcode.medic;
 
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
+import org.bukkit.attribute.Attribute;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
@@ -17,7 +18,7 @@ public class Util {
 //		if (level > total)
 //			throw new Error("Level is greater than total");
 
-		int amtColor = (int) Math.max(((int) width * (level / total)), width);
+		int amtColor = (int) Math.min(width * level / total, width);
 		int amtBlank = Math.max(width - amtColor, 0);
 
 		String s = "" + (level > 0 ? ChatColor.GREEN : ChatColor.RED) + ":".repeat(amtColor) + ChatColor.DARK_GRAY

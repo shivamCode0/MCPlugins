@@ -8,7 +8,7 @@ api-version: 1.17
 
 commands:
   heal:
-    usage: /sethealth <player> <health>
+    usage: /heal [player]
     description: Restore full health, hunger, and saturation, and remove potion effects
     aliases: [healplayer, cure, cureplayer]
     permission: medic.heal
@@ -43,9 +43,6 @@ commands:
     aliases: [health, playerhealthinfo, healthreport, medicalreport, healthstats, med]
     permission: medic.healthinfo      
 permissions:
-  medic.heal:
-    description: Use the /heal command
-    default: op
   medic.healthinfo:
     description: Use the /healthinfo command
     default: op
@@ -66,4 +63,4 @@ permissions:
     default: op
   medic.help:
     description: Use the /medic command
-    default: op
+    default: true
