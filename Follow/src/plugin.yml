@@ -1,0 +1,18 @@
+name: Follow
+main: me.shivamcode.follow.Follow
+author: shivamCode
+description: Spectate (follow) players
+version: 1.2
+api-version: 1.17
+
+commands:
+  follow:
+    usage: /follow <player>
+    description: follows player
+    aliases: [spec, spectateplayer, followplayer, specplayer, viewplayer, playerview]
+    permission: follow.player
+  stopfollow:
+    usage: /stopfollow
+    description: Stop following if you used /follow
+    aliases: [stopfollowing, stopspec, stopspectate, followstop, specstop]
+    permission: follow.player
