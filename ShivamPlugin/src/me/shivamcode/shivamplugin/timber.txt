@@ -1,0 +1,73 @@
+//	public void enable() {
+//		initializeHashSets();
+//		Bukkit.getServer().getScheduler().scheduleSyncRepeatingTask(plugin, new Runnable() { @Override public void run() {
+//			try {
+//				tfcd.forEach((key, value) -> {
+//					if (tfcd.isEmpty()) return;
+//					int newValue = value - 1;
+//					tfcd.remove(key);
+//					if (newValue > 0) tfcd.put(key, newValue);
+//				});	
+//			} catch (Exception e) {}
+//			}  }, 20, 20);
+//	}
+//	private void cutDownTree(Player p, Location location, ItemStack handStack) {
+//		LinkedList<Block> blocks = new LinkedList<>();
+//		for (int i = location.getBlockY(); i < location.getWorld().getHighestBlockYAt(location.getBlockX(), location.getBlockZ());) {
+//			Location l = location.add(0.0D, 1.0D, 0.0D);
+//			Block block = l.getBlock();
+//			if (logMaterials.contains(block.getType())) {
+//				blocks.add(l.getBlock());
+//				l = null;
+//				i++;
+//			} else break;
+//		}
+//		int i = 0;
+//		for (Block block : blocks) {
+//			i++;
+//			plugin.getServer().getScheduler().scheduleSyncDelayedTask(plugin, new Runnable() {public void run() {
+//				if (block.breakNaturally(handStack)) {
+//					p.playSound(p.getLocation(), Sound.DIG_WOOD, 1, 1);
+//					handStack.setDurability((short) (handStack.getDurability() + 1));
+//					if (handStack.getType().getMaxDurability() == handStack.getDurability()) {
+//						handStack.setType(Material.AIR);
+//						return;
+//					}
+//				}		
+//	    		}}, i * 3);
+//		}
+//		blocks = null;
+//	}
+//	@EventHandler(priority = EventPriority.MONITOR)
+//	public void onBlockBreak(BlockBreakEvent e) {
+//		Player player = e.getPlayer();
+//		boolean check = settings.getConfig().getBoolean("timberworlds." + player.getWorld().getName());
+//		if (check) {
+//			ItemStack handStack = player.getItemInHand();
+//			if (axeMaterials.contains(handStack.getType())) {
+//				Block block = e.getBlock();
+//				if (logMaterials.contains(block.getType())) cutDownTree(player, block.getLocation(), player.getGameMode() == GameMode.CREATIVE ? handStack.clone() : handStack);
+//
+//			}
+//		}
+//	}
+
+//IChatBaseComponent comp = ChatSerializer.a("{\"text\":\"Join our discord at https://discord.gg/h7QS6b7 or [Click Here]\",\"color\":\"aqua\",\"clickEvent\":{\"action\":\"open_url\",\"value\":\"https://discord.gg/h7QS6b7\"}}");
+//    			PacketPlayOutChat chat = new PacketPlayOutChat(comp);
+//    			for (Player p : Bukkit.getOnlinePlayers()) ((CraftPlayer) p).getHandle().playerConnection.sendPacket(chat);
+
+
+ScoreboardManager manager = Bukkit.getScoreboardManager();
+//        	Scoreboard pvpboard = manager.getNewScoreboard();
+//        	Objective objective = pvpboard.registerNewObjective("test", "dummy");
+//        	objective.setDisplaySlot(DisplaySlot.SIDEBAR);
+//        	objective.setDisplayName(ChatColor.GOLD + "Player Health %");
+        	for (Player p : Bukkit.getOnlinePlayers()) {
+        		p.setPlayerListName(p.getDisplayName());
+        		if (settings.getConfig().getString("pvpworld", "").equalsIgnoreCase(p.getWorld().getName())) {
+//        			if (!VanishAPI.isInvisible(p)) {	
+//        				Score score = objective.getScore(p.getDisplayName() + ": " + (Math.round(p.getHealth() * 100) / 100.0) + "/" + (Math.round(p.getMaxHealth() * 100) / 100.0));
+//        				score.setScore(0);
+//        			}
+//        			p.setScoreboard(pvpboard);
+       		} //else p.setScoreboard(manager.getNewScoreboard());

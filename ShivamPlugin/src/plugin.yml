@@ -1,0 +1,72 @@
+name: ShivamPlugin
+main: me.shivamcode.shivamplugin.ShivamPlugin
+author: shivamCode
+description: Shivam's plugin
+depend: [Vault]
+version: 1.0
+commands:
+  ip:
+    usage: /ip <player>
+    description: ip
+  uuid:
+    usage: /uuid <player>
+    description: uuid
+  buyxp:
+    usage: /buyxp <amount>
+    description: buy xp
+  shivamrl:
+    usage: /shivamrl
+    description: Reload ShivamPlugin
+  shivamdebug:
+    usage: /shivamdebug
+    description: debug
+  tip:
+    usage: /tip
+    description: tip
+    aliases: [help, helpfultip]
+  tipall:
+    usage: /tipall
+    description: tip
+  getdisplayname:
+    usage: /getdisplayname
+    description: get display name
+    aliases: [gdn]
+  shivamlogin:
+    usage: /shivamlogin
+  shivamlogout:
+    usage: /shivamlogout
+  rtp:
+    usage: /rtp
+    aliases: [randomtp]
+  getmat:
+  shivamtop:
+  shivamsurvival:
+  spawn:
+    aliases: [l, lobby, hub, serverspawn]
+  setspawn:
+  shivamhand:
+  announce:
+    aliases: [ann]
+  pvpspawn:
+  shivamwc:
+  shivampot:
+  shivamtell:
+  track:
+  firework:
+    aliases: [fw]
+  auction:
+    aliases: [ah, auctionh, ahouse, auctionhouse, auc, auchouse]
+  tempmute:
+  maxbaladd:
+  tipp:
+  join:
+    aliases: [joinserver, serverjoin]
+  setjoin:
+  voteadd:
+permissions:
+  shivamplugin.chat.vip:
+    default: op
+  shivamplugin.chat.pro:
+    default: op
+  shivamplugin.staff:
+    default: op
