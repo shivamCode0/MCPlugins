@@ -59,38 +59,39 @@ public class Medic extends JavaPlugin implements Listener {
 
 					if (t == null) try {
 						t = (Player) sender;
-						try {
-							double health = t.getHealth();
-							if (health == 0) throw new Exception(ChatColor.DARK_RED + t.getDisplayName() + " is dead.");
-							double maxHealth = Util.getMaxHealth(t);
-							final double amount = maxHealth - health;
-							final EntityRegainHealthEvent erhe = new EntityRegainHealthEvent(t, amount,
-									RegainReason.CUSTOM);
-							getServer().getPluginManager().callEvent(erhe);
-							if (erhe.isCancelled()) return true;
-
-							double newAmount = t.getHealth() + erhe.getAmount();
-							if (newAmount > maxHealth) newAmount = maxHealth;
-
-							t.setHealth(newAmount);
-							t.setFoodLevel(20);
-							t.setSaturation(20);
-							try {
-								t.setArrowsInBody(0);
-							} catch (NoSuchMethodError e) {
-							}
-							t.setFireTicks(0);
-							for (final PotionEffect effect : t.getActivePotionEffects())
-								t.removePotionEffect(effect.getType());
-
-							sender.sendMessage(ChatColor.GREEN + "Healed " + t.getDisplayName());
-						} catch (Exception e) {
-							sender.sendMessage(ChatColor.RED + "Usage: " + e.toString() + suffix);
-						}
 					} catch (Exception e) {
 						if (DEBUG_MODE) Bukkit.getLogger().warning(e.toString());
 						sender.sendMessage(e.toString());
 					}
+					try {
+						double health = t.getHealth();
+						if (health == 0) throw new Exception(ChatColor.DARK_RED + t.getDisplayName() + " is dead.");
+						double maxHealth = Util.getMaxHealth(t);
+						final double amount = maxHealth - health;
+						final EntityRegainHealthEvent erhe = new EntityRegainHealthEvent(t, amount,
+								RegainReason.CUSTOM);
+						getServer().getPluginManager().callEvent(erhe);
+						if (erhe.isCancelled()) return true;
+
+						double newAmount = t.getHealth() + erhe.getAmount();
+						if (newAmount > maxHealth) newAmount = maxHealth;
+
+						t.setHealth(newAmount);
+						t.setFoodLevel(20);
+						t.setSaturation(20);
+						try {
+							t.setArrowsInBody(0);
+						} catch (NoSuchMethodError e) {
+						}
+						t.setFireTicks(0);
+						for (final PotionEffect effect : t.getActivePotionEffects())
+							t.removePotionEffect(effect.getType());
+
+						sender.sendMessage(ChatColor.GREEN + "Healed " + t.getDisplayName());
+					} catch (Exception e) {
+						sender.sendMessage(ChatColor.RED + "Usage: " + e.toString() + suffix);
+					}
+
 				}
 			}
 		} else if (cmd.getName().equalsIgnoreCase("healthinfo")) {
