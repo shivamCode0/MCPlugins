@@ -1,0 +1,65 @@
+name: SimpleRanks
+main: me.shivamcode.simpleranks.Main
+author: shivamCode
+description: Rank and prefix plugin
+version: 1.0
+
+commands:
+  simpleranks:
+    description: View help menu
+    usage: /simpleranks
+    aliases: [ranks, rank, sr]
+    permission: simpleranks.help
+  createrank:
+    description: Create a rank
+    usage: /createrank <rank> <prefix>
+    aliases: [createrank, newrank, ranknew, createsrrank]
+    permission: simpleranks.create
+  setrank:
+    description: Set a player's rank
+    usage: /setrank <rank> <prefix>
+    aliases: [rankset, playersetrank, setplayerrank]
+    permission: simpleranks.set
+  listranks:
+    description: List ranks
+    usage: /listranks
+    aliases: [rankslist, lr]
+    permission: simpleranks.list
+  setprefix:
+    description: Change a rank's prefix
+    usage: /setprefix <rank> <prefix>
+    aliases: [changeprefix, setrankprefix, changerankprefix]
+    permission: simpleranks.setprefix
+  deleterank:
+    description: Delete a rank
+    usage: /deleterank <rank>
+    aliases: [delrank, rankdelete]
+    permission: simpleranks.delete
+  rlsimpleranks:
+    description: Reload SimpleRanks config/data
+    usage: /rlsimpleranks
+    aliases: [reloadsimpleranks, rlsr, srreload, reloadsr]
+    permission: simpleranks.reload
+  
+  permissions:
+    simpleranks.help:
+      description: Use the /simpleranks commands
+      default: true
+    simpleranks.create:
+      description: Use the /createrank command
+      default: op
+    simpleranks.set:
+      description: Use the /setrank command
+      default: op
+    simpleranks.list:
+      description: Use the /listranks command
+      default: true
+    simpleranks.setprefix:
+      description: Use the /listranks command
+      default: op
+    simpleranks.delete:
+      description: Use the /deleterank command
+      default: op
+    simpleranks.reload:
+      description: Use the /rlsimpleranks command
+      default: op

@@ -2,3 +2,6 @@ name: ChatTest
 main: me.shivamCode.chat.ChatTest
 author: shivamCode
 version: 1.0
+
+commands:
+  chatgradient:
