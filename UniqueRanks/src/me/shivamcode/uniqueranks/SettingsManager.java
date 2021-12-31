@@ -1,4 +1,4 @@
-package me.shivamcode.simpleranks;
+package me.shivamcode.uniqueranks;
 
 import java.io.File;
 import org.bukkit.Bukkit;

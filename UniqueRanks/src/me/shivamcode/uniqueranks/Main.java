@@ -1,4 +1,4 @@
-package me.shivamcode.simpleranks;
+package me.shivamcode.uniqueranks;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -64,19 +64,19 @@ public class Main extends JavaPlugin implements Listener {
 
 	@Override
 	public boolean onCommand(CommandSender sender, Command cmd, String commandLabel, String[] args) {
-		if (cmd.getName().equalsIgnoreCase("simpleranks")) {
+		if (cmd.getName().equalsIgnoreCase("uniqueranks")) {
 			if (args.length == 1 && args[0].equalsIgnoreCase("list")) {
 				listranksCommand(sender);
 				return true;
 			}
-			sender.sendMessage("§2------- SimpleRanks " + version + " -------");
-			sender.sendMessage("§b/simpleranks §7§o - View this help menu");
+			sender.sendMessage("§2------- UniqueRanks " + version + " -------");
+			sender.sendMessage("§b/uniqueranks §7§o - View this help menu");
 			sender.sendMessage("§b/createrank <rank> <prefix> §7§o - Create a rank");
 			sender.sendMessage("§b/setrank <player> <rank> §7§o - Set a player's rank");
 			sender.sendMessage("§b/listranks §7§o - List ranks");
 			sender.sendMessage("§b/setprefix <rank> <prefix> §7§o - Set a rank's prefix");
 			sender.sendMessage("§b/deleterank <rank> §7§o - Delete a rank");
-			sender.sendMessage("§b/rlsimpleranks §7§o - Reload SimpleRanks config/data");
+			sender.sendMessage("§b/rluniqueranks §7§o - Reload UniqueRanks config/data");
 			sender.sendMessage("§3Made by shivamCode");
 			sender.sendMessage("§2------------------------------");
 		} else if (cmd.getName().equalsIgnoreCase("createrank")) {
@@ -146,10 +146,10 @@ public class Main extends JavaPlugin implements Listener {
 					sender.sendMessage("§cRank " + rankName + " does not exist!");
 				}
 			}
-		} else if (cmd.getName().equalsIgnoreCase("rlsimpleranks")) {
+		} else if (cmd.getName().equalsIgnoreCase("rluniqueranks")) {
 			sm.reloadConfig();
 			sm.reloadData();
-			sender.sendMessage("§aSimpleRanks " + version + ": Config/data reloaded!");
+			sender.sendMessage("§aUniqueRanks " + version + ": Config/data reloaded!");
 		}
 		return true;
 	}
@@ -170,30 +170,25 @@ public class Main extends JavaPlugin implements Listener {
 		if (cmd.getName().equalsIgnoreCase("setrank")) {
 			if (args.length == 2) {
 				List<String> arguments = Util.listRanks();
-
 				return arguments;
 			}
 		} else if (cmd.getName().equalsIgnoreCase("createrank")) {
 			if (args.length == 2) {
 				List<String> ranks = Util.listRanks();
-
 				return ranks.stream().map(r -> Util.getPrefix(r).replace('§', '&')).collect(Collectors.toList());
 			}
 		} else if (cmd.getName().equalsIgnoreCase("setprefix")) {
 			if (args.length == 1) {
 				List<String> ranks = Util.listRanks();
-
 				return ranks;
 			} else if (args.length == 2) {
 				List<String> ranks = Util.listRanks();
-
 				return ranks.stream().map(r -> Util.getPrefix(r).replace('§', '&')).collect(Collectors.toList());
 			}
 		} else if (cmd.getName().equalsIgnoreCase("deleterank")) {
 			if (args.length == 1) {
 				List<String> ranks = Util.listRanks();
 				return ranks;
-
 			}
 		}
 		return null;
