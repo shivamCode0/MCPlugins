@@ -2,7 +2,8 @@ name: DisplayName
 main: me.shivamCode.Main
 author: shivamCode
 description: Set your display name!
-version: 2.0
+version: 2.2
+api-version: 1.18
 
 commands:
   displaynamehelp:

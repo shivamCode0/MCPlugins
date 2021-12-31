@@ -13,8 +13,8 @@ public class SettingsManager {
 	private static SettingsManager instance = new SettingsManager();
 	public static SettingsManager getInstance() { return instance; }
 	private Plugin p;
-	private FileConfiguration config, data, blockedwords, servers, votes;
-	private File cfile, dfile, bfile, sfile, vfile;
+	private FileConfiguration config, data/*, blockedwords, servers, votes*/;
+	private File cfile, dfile/*, bfile, sfile, vfile*/;
 	public void setup(Plugin p) {
 		p.saveDefaultConfig();
 		cfile = new File(p.getDataFolder(), "config.yml");

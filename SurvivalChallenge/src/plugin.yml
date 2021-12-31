@@ -1,0 +1,7 @@
+name: SurvivalChallenge
+main: me.shivamCode.sc.SurvivalChallenge
+author: shivamCode
+version: 1.0
+
+commands:
+  sc:

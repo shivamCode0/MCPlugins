@@ -6,8 +6,6 @@ import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Listener;
-import org.bukkit.event.entity.EntityRegainHealthEvent;
-import org.bukkit.event.entity.EntityRegainHealthEvent.RegainReason;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.potion.PotionEffect;
 
@@ -67,16 +65,17 @@ public class Medic extends JavaPlugin implements Listener {
 						double health = t.getHealth();
 						if (health == 0) throw new Exception(ChatColor.DARK_RED + t.getDisplayName() + " is dead.");
 						double maxHealth = Util.getMaxHealth(t);
-						final double amount = maxHealth - health;
-						final EntityRegainHealthEvent erhe = new EntityRegainHealthEvent(t, amount,
-								RegainReason.CUSTOM);
-						getServer().getPluginManager().callEvent(erhe);
-						if (erhe.isCancelled()) return true;
+//						final double amount = maxHealth - health;
+//						final EntityRegainHealthEvent erhe = new EntityRegainHealthEvent(t, amount,
+//								RegainReason.CUSTOM);
+//						getServer().getPluginManager().callEvent(erhe);
+//						if (erhe.isCancelled()) return true;
 
-						double newAmount = t.getHealth() + erhe.getAmount();
-						if (newAmount > maxHealth) newAmount = maxHealth;
+//						double newAmount = t.getHealth() + erhe.getAmount();
+//						if (newAmount > maxHealth) newAmount = maxHealth;
 
-						t.setHealth(newAmount);
+//						t.setHealth(newAmount);
+						t.setHealth(maxHealth);
 						t.setFoodLevel(20);
 						t.setSaturation(20);
 						try {

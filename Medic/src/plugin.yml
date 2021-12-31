@@ -2,7 +2,7 @@ name: Medic
 main: me.shivamcode.medic.Medic
 author: shivamCode
 description: Set health, hunger, and saturation of any player using this extensive plugin!
-version: 2.0.1
+version: 2.0.2
 website: https://dev.bukkit.org/projects/medic-1
 api-version: 1.17
 
