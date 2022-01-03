@@ -1,0 +1,13 @@
+name: BetterExplosions
+main: me.shivamCode.betterexplosions.BetterExplosions
+author: shivamCode
+version: 1.0
+
+commands:
+  createexplosion:
+    usage: /createexplosion <power>
+    permission: betterexplosions.create
+
+permissions:
+  betterexplosions.create:
+    description: Use the /createexplosion command

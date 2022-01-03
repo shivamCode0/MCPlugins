@@ -1,0 +1,7 @@
+name: WorldTest
+main: me.shivamCode.world.WorldTest
+author: shivamCode
+version: 1.0
+
+commands:
+  wtest:

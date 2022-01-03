@@ -24,10 +24,24 @@ public class SurvivalChallenge extends JavaPlugin implements Listener {
 			public void run() {
 				for (Player p : Bukkit.getOnlinePlayers()) {
 					if (p.getSaturation() > 10) p.setSaturation(10);
+					p.setGravity(true);
 				}
 
 			}
 		}, 20L, 20L);
+
+//		Bukkit.getScheduler().scheduleSyncRepeatingTask(this, new Runnable() {
+//
+//			@Override
+//			public void run() {
+//				for (Player p : Bukkit.getOnlinePlayers()) {
+//					if (p.getFallDistance() > 2f) {
+//						p.setVelocity(p.getVelocity().add(new Vector(0, 0.4, 0).multiply(2f)));
+//					}
+//				}
+//
+//			}
+//		}, 2L, 2L);
 	}
 
 	@EventHandler
@@ -38,6 +52,22 @@ public class SurvivalChallenge extends JavaPlugin implements Listener {
 			e.setDamage(e.getDamage() * 2);
 		}
 	}
+//
+//	@EventHandler
+//	public void on(PlayerMoveEvent e) {
+//		Location to = e.getTo();
+//		Location from = e.getFrom();
+//
+//		double dx = to.getX() - from.getX();
+//		double dy = to.getY() - from.getY();
+//		double dz = to.getZ() - from.getZ();
+//
+//		Location newLoc = fto rom.clone();
+//		newLoc.add(dx * 2, dy * (dy < 0 ? 1 : 2), dz * 2);
+//		newLoc.setDirection(to.getDirection());
+//		e.setTo(newLoc);
+//
+//	}
 
 	@EventHandler
 	public void on(EntityDamageByEntityEvent e) {

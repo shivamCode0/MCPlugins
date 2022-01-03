@@ -1,0 +1,7 @@
+name: EmergencyAntiLag
+main: me.shivamCode.emergencyantilag.EmergencyAntiLag
+author: shivamCode
+version: 1.0
+
+commands:
+  eal:

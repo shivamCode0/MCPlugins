@@ -40,26 +40,26 @@ commands:
     usage: /rluniqueranks
     aliases: [reloaduniqueranks, rlur, urreload, reloadur]
     permission: uniqueranks.reload
-  
-  permissions:
-    uniqueranks.help:
-      description: Use the /uniqueranks commands
-      default: true
-    uniqueranks.create:
-      description: Use the /createrank command
-      default: op
-    uniqueranks.set:
-      description: Use the /setrank command
-      default: op
-    uniqueranks.list:
-      description: Use the /listranks command
-      default: true
-    uniqueranks.setprefix:
-      description: Use the /listranks command
-      default: op
-    uniqueranks.delete:
-      description: Use the /deleterank command
-      default: op
-    uniqueranks.reload:
-      description: Use the /rluniqueranks command
-      default: op
+
+permissions:
+  uniqueranks.help:
+    description: Use the /uniqueranks commands
+    default: true
+  uniqueranks.create:
+    description: Use the /createrank command
+    default: op
+  uniqueranks.set:
+    description: Use the /setrank command
+    default: op
+  uniqueranks.list:
+    description: Use the /listranks command
+    default: true
+  uniqueranks.setprefix:
+    description: Use the /listranks command
+    default: op
+  uniqueranks.delete:
+    description: Use the /deleterank command
+    default: op
+  uniqueranks.reload:
+    description: Use the /rluniqueranks command
+    default: op
