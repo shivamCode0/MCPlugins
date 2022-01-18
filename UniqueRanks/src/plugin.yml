@@ -2,13 +2,14 @@ name: UniqueRanks
 main: me.shivamcode.uniqueranks.Main
 author: shivamCode
 description: Rank and prefix plugin
-version: 1.0
+version: 1.1.0
+api-version: 1.17
 
 commands:
   uniqueranks:
     description: View help menu
     usage: /uniqueranks
-    aliases: [ranks, rank, ur]
+    aliases: [rank, ur]
     permission: uniqueranks.help
   createrank:
     description: Create a rank
@@ -23,7 +24,7 @@ commands:
   listranks:
     description: List ranks
     usage: /listranks
-    aliases: [rankslist, lr]
+    aliases: [ranks, rankslist, lr]
     permission: uniqueranks.list
   setprefix:
     description: Change a rank's prefix

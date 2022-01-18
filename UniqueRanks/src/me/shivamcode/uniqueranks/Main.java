@@ -68,6 +68,11 @@ public class Main extends JavaPlugin implements Listener {
 			if (args.length == 1 && args[0].equalsIgnoreCase("list")) {
 				listranksCommand(sender);
 				return true;
+			} else if (args.length == 1 && args[0].equalsIgnoreCase("reload")) {
+				sm.reloadConfig();
+				sm.reloadData();
+				sender.sendMessage("§aUniqueRanks " + version + ": Config/data reloaded!");
+				return true;
 			}
 			sender.sendMessage("§2------- UniqueRanks " + version + " -------");
 			sender.sendMessage("§b/uniqueranks §7§o - View this help menu");
@@ -84,6 +89,12 @@ public class Main extends JavaPlugin implements Listener {
 				sender.sendMessage("§cUsage: /createrank <rank> <prefix>");
 			else {
 				String rankName = args[0];
+
+				if (!StringUtils.isAlphanumeric(rankName)) {
+					sender.sendMessage("§cThe rank name must be alphanumeric!");
+					return true;
+				}
+
 				String prefix = ChatColor.translateAlternateColorCodes('&',
 						StringUtils.join(args, " ", 1, args.length));
 				if (Util.rankExists(rankName))
@@ -111,10 +122,7 @@ public class Main extends JavaPlugin implements Listener {
 				sender.sendMessage("§cUsage: /setprefix <rank> <prefix>");
 			else {
 				String rankName = args[0];
-				if (!StringUtils.isAlphanumeric(rankName)) {
-					sender.sendMessage("§cThe rank name must be alphanumeric!");
-					return true;
-				}
+
 				String prefix = ChatColor.translateAlternateColorCodes('&',
 						StringUtils.join(args, " ", 1, args.length));
 				if (!Util.rankExists(rankName))
