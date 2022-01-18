@@ -1,0 +1,8 @@
+name: PotionTest
+main: me.shivamCode.potion.PotionTest
+author: shivamCode
+version: 1.0
+api-version: 1.17
+
+commands:
+  potiontest:
