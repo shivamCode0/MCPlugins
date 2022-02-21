@@ -1,0 +1,66 @@
+name: ${name}
+main: ${mainClass}
+author: ${author}
+description: ${description}
+version: ${version}
+api-version: 1.17
+
+commands:
+  uniqueranks:
+    description: View help menu
+    usage: /uniqueranks
+    aliases: [rank, ur]
+    permission: uniqueranks.help
+  createrank:
+    description: Create a rank
+    usage: /createrank <rank> <prefix>
+    aliases: [createrank, newrank, ranknew, createsrrank]
+    permission: uniqueranks.create
+  setrank:
+    description: Set a player's rank
+    usage: /setrank <rank> <prefix>
+    aliases: [rankset, playersetrank, setplayerrank]
+    permission: uniqueranks.set
+  listranks:
+    description: List ranks
+    usage: /listranks
+    aliases: [ranks, rankslist, lr]
+    permission: uniqueranks.list
+  setprefix:
+    description: Change a rank's prefix
+    usage: /setprefix <rank> <prefix>
+    aliases: [changeprefix, setrankprefix, changerankprefix]
+    permission: uniqueranks.setprefix
+  deleterank:
+    description: Delete a rank
+    usage: /deleterank <rank>
+    aliases: [delrank, rankdelete]
+    permission: uniqueranks.delete
+  rluniqueranks:
+    description: Reload UniqueRanks config/data
+    usage: /rluniqueranks
+    aliases: [reloaduniqueranks, rlur, urreload, reloadur]
+    permission: uniqueranks.reload
+
+permissions:
+  uniqueranks.help:
+    description: Use the /uniqueranks commands
+    default: true
+  uniqueranks.create:
+    description: Use the /createrank command
+    default: op
+  uniqueranks.set:
+    description: Use the /setrank command
+    default: op
+  uniqueranks.list:
+    description: Use the /listranks command
+    default: true
+  uniqueranks.setprefix:
+    description: Use the /listranks command
+    default: op
+  uniqueranks.delete:
+    description: Use the /deleterank command
+    default: op
+  uniqueranks.reload:
+    description: Use the /rluniqueranks command
+    default: op

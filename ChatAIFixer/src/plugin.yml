@@ -1,0 +1,10 @@
+name: ChatAIFixer
+main: me.shivamcode.chataifixer.Main
+author: shivamCode
+description: plugin
+version: 1.1.0
+api-version: 1.18
+
+commands:
+  chataifixer:
+    description: Fix chat AI
