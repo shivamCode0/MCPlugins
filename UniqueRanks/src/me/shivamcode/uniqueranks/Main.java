@@ -71,72 +71,72 @@ public class Main extends JavaPlugin implements Listener {
 			} else if (args.length == 1 && args[0].equalsIgnoreCase("reload")) {
 				sm.reloadConfig();
 				sm.reloadData();
-				sender.sendMessage("§aUniqueRanks " + version + ": Config/data reloaded!");
+				sender.sendMessage("Â§aUniqueRanks " + version + ": Config/data reloaded!");
 				return true;
 			}
-			sender.sendMessage("§2------- UniqueRanks " + version + " -------");
-			sender.sendMessage("§b/uniqueranks §7§o - View this help menu");
-			sender.sendMessage("§b/createrank <rank> <prefix> §7§o - Create a rank");
-			sender.sendMessage("§b/setrank <player> <rank> §7§o - Set a player's rank");
-			sender.sendMessage("§b/listranks §7§o - List ranks");
-			sender.sendMessage("§b/setprefix <rank> <prefix> §7§o - Set a rank's prefix");
-			sender.sendMessage("§b/deleterank <rank> §7§o - Delete a rank");
-			sender.sendMessage("§b/rluniqueranks §7§o - Reload UniqueRanks config/data");
-			sender.sendMessage("§3Made by shivamCode");
-			sender.sendMessage("§2------------------------------");
+			sender.sendMessage("Â§2------- UniqueRanks " + version + " -------");
+			sender.sendMessage("Â§b/uniqueranks Â§7Â§o - View this help menu");
+			sender.sendMessage("Â§b/createrank <rank> <prefix> Â§7Â§o - Create a rank");
+			sender.sendMessage("Â§b/setrank <player> <rank> Â§7Â§o - Set a player's rank");
+			sender.sendMessage("Â§b/listranks Â§7Â§o - List ranks");
+			sender.sendMessage("Â§b/setprefix <rank> <prefix> Â§7Â§o - Set a rank's prefix");
+			sender.sendMessage("Â§b/deleterank <rank> Â§7Â§o - Delete a rank");
+			sender.sendMessage("Â§b/rluniqueranks Â§7Â§o - Reload UniqueRanks config/data");
+			sender.sendMessage("Â§3Made by shivamCode");
+			sender.sendMessage("Â§2------------------------------");
 		} else if (cmd.getName().equalsIgnoreCase("createrank")) {
 			if (args.length < 2)
-				sender.sendMessage("§cUsage: /createrank <rank> <prefix>");
+				sender.sendMessage("Â§cUsage: /createrank <rank> <prefix>");
 			else {
 				String rankName = args[0];
 
 				if (!StringUtils.isAlphanumeric(rankName)) {
-					sender.sendMessage("§cThe rank name must be alphanumeric!");
+					sender.sendMessage("Â§cThe rank name must be alphanumeric!");
 					return true;
 				}
 
 				String prefix = ChatColor.translateAlternateColorCodes('&',
 						StringUtils.join(args, " ", 1, args.length));
 				if (Util.rankExists(rankName))
-					sender.sendMessage("§cThere is already a rank with that name!");
+					sender.sendMessage("Â§cThere is already a rank with that name!");
 				else {
 					Util.createRank(rankName, prefix);
-					sender.sendMessage("§aCreated rank §f" + rankName + "§a with prefix §r" + prefix);
+					sender.sendMessage("Â§aCreated rank Â§f" + rankName + "Â§a with prefix Â§r" + prefix);
 				}
 			}
 		} else if (cmd.getName().equalsIgnoreCase("deleterank")) {
 			if (args.length != 1)
-				sender.sendMessage("§cUsage: /deleterank <rank>");
+				sender.sendMessage("Â§cUsage: /deleterank <rank>");
 			else {
 				String rankName = args[0];
 
 				if (!Util.rankExists(rankName))
-					sender.sendMessage("§cThere is no rank with that name!");
+					sender.sendMessage("Â§cThere is no rank with that name!");
 				else {
 					Util.deleteRank(rankName);
-					sender.sendMessage("§aRank §f" + rankName + "§a was deleted!");
+					sender.sendMessage("Â§aRank Â§f" + rankName + "Â§a was deleted!");
 				}
 			}
 		} else if (cmd.getName().equalsIgnoreCase("setprefix")) {
 			if (args.length < 2)
-				sender.sendMessage("§cUsage: /setprefix <rank> <prefix>");
+				sender.sendMessage("Â§cUsage: /setprefix <rank> <prefix>");
 			else {
 				String rankName = args[0];
 
 				String prefix = ChatColor.translateAlternateColorCodes('&',
 						StringUtils.join(args, " ", 1, args.length));
 				if (!Util.rankExists(rankName))
-					sender.sendMessage("§cThere is no rank with that name!");
+					sender.sendMessage("Â§cThere is no rank with that name!");
 				else {
 					Util.setPrefix(rankName, prefix);
-					sender.sendMessage("§aChanged rank §f" + rankName + "§a prefix to §r" + prefix);
+					sender.sendMessage("Â§aChanged rank Â§f" + rankName + "Â§a prefix to Â§r" + prefix);
 				}
 			}
 		} else if (cmd.getName().equalsIgnoreCase("listranks"))
 			listranksCommand(sender);
 		else if (cmd.getName().equalsIgnoreCase("setrank")) {
 			if (args.length < 2)
-				sender.sendMessage("§cUsage: /setrank <player> <rank>");
+				sender.sendMessage("Â§cUsage: /setrank <player> <rank>");
 			else {
 				String playerName = args[0];
 				String rankName = args[1];
@@ -145,19 +145,19 @@ public class Main extends JavaPlugin implements Listener {
 					try {
 						Player t = Bukkit.getPlayerExact(playerName);
 						Util.setRank(t, rankName);
-						sender.sendMessage("§aSet!");
+						sender.sendMessage("Â§aSet!");
 					} catch (Exception e) {
 						sender.sendMessage(
-								"§cThat player could not be found! You must use exact player names with this command.");
+								"Â§cThat player could not be found! You must use exact player names with this command.");
 					}
 				else {
-					sender.sendMessage("§cRank " + rankName + " does not exist!");
+					sender.sendMessage("Â§cRank " + rankName + " does not exist!");
 				}
 			}
 		} else if (cmd.getName().equalsIgnoreCase("rluniqueranks")) {
 			sm.reloadConfig();
 			sm.reloadData();
-			sender.sendMessage("§aUniqueRanks " + version + ": Config/data reloaded!");
+			sender.sendMessage("Â§aUniqueRanks " + version + ": Config/data reloaded!");
 		}
 		return true;
 	}
@@ -165,10 +165,10 @@ public class Main extends JavaPlugin implements Listener {
 	private void listranksCommand(CommandSender sender) {
 		List<String> ranks = Util.listRanks();
 		if (ranks.size() < 1)
-			sender.sendMessage("§bThere are no ranks yet! Create one using /createrank");
+			sender.sendMessage("Â§bThere are no ranks yet! Create one using /createrank");
 		else {
-			sender.sendMessage("§2Ranks:");
-			for (String r : ranks) sender.sendMessage("  " + r + " §7- §r" + Util.getPrefix(r));
+			sender.sendMessage("Â§2Ranks:");
+			for (String r : ranks) sender.sendMessage("  " + r + " Â§7- Â§r" + Util.getPrefix(r));
 		}
 
 	}
@@ -183,7 +183,7 @@ public class Main extends JavaPlugin implements Listener {
 		} else if (cmd.getName().equalsIgnoreCase("createrank")) {
 			if (args.length == 2) {
 				List<String> ranks = Util.listRanks();
-				return ranks.stream().map(r -> Util.getPrefix(r).replace('§', '&')).collect(Collectors.toList());
+				return ranks.stream().map(r -> Util.getPrefix(r).replace('Â§', '&')).collect(Collectors.toList());
 			}
 		} else if (cmd.getName().equalsIgnoreCase("setprefix")) {
 			if (args.length == 1) {
@@ -191,7 +191,7 @@ public class Main extends JavaPlugin implements Listener {
 				return ranks;
 			} else if (args.length == 2) {
 				List<String> ranks = Util.listRanks();
-				return ranks.stream().map(r -> Util.getPrefix(r).replace('§', '&')).collect(Collectors.toList());
+				return ranks.stream().map(r -> Util.getPrefix(r).replace('Â§', '&')).collect(Collectors.toList());
 			}
 		} else if (cmd.getName().equalsIgnoreCase("deleterank")) {
 			if (args.length == 1) {
