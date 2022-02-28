@@ -1,0 +1,16 @@
+name: ${name}
+main: ${mainClass}
+author: ${author}
+description: ${description}
+version: ${version}
+api-version: 1.18
+
+commands:
+  setmultiplier:
+    permission: playersupport.setmultiplier
+    usage: /setmultiplier <player> <multiplier>
+    description: Set the multiplier for the player
+  getmultiplier:
+    permission: playersupport.getmultiplier
+    usage: /getmultiplier <player>
+    description: Get the multiplier for the player
