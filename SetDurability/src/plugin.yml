@@ -1,0 +1,66 @@
+name: Medic
+main: me.shivamcode.medic.Medic
+author: shivamCode
+description: Set health, hunger, and saturation of any player using this extensive plugin!
+version: 2.0.2
+website: https://dev.bukkit.org/projects/medic-1
+api-version: 1.17
+
+commands:
+  heal:
+    usage: /heal [player]
+    description: Restore full health, hunger, and saturation, and remove potion effects
+    aliases: [healplayer, cure, cureplayer]
+    permission: medic.heal
+  sethealth:
+    usage: /sethealth <player> <health>
+    description: Set Health!
+    aliases: [sethealthlevel]
+    permission: medic.sethealth
+  setmaxhealth:
+    usage: /setmaxhealth <player> <maxhealth>
+    description: Set Max Health!
+    aliases: [setmaxhealthlevel]
+    permission: medic.setmaxhealth
+  sethunger:
+    usage: /sethunger <player> <hunger>
+    description: Set Hunger
+    aliases: [setfood, setfoodlevel, sethungerlevel, sethung]
+    permission: medic.sethunger
+  setsaturation:
+    usage: /setsaturation <player> <saturation>
+    description: Set Saturation
+    aliases: [setsaturationlevel, setsat]
+    permission: medic.setsaturation
+  medic:
+    usage: /medic
+    description: Help menu
+    aliases: [medichelp, helpmedic]
+    permission: medic.help
+  healthinfo:
+    usage: /healthinfo <player>
+    description: Shows the health, hunger, and saturation info for a specified player
+    aliases: [health, playerhealthinfo, healthreport, medicalreport, healthstats, med]
+    permission: medic.healthinfo      
+permissions:
+  medic.healthinfo:
+    description: Use the /healthinfo command
+    default: op
+  medic.heal:
+    description: Use the /heal command
+    default: op
+  medic.sethealth:
+    description: Use the /sethealth command
+    default: op
+  medic.setmaxhealth:
+    description: Use the /setmaxhealth command
+    default: op
+  medic.sethunger:
+    description: Use the /sethunger command
+    default: op
+  medic.setsaturation:
+    description: Use the /setsaturation command
+    default: op
+  medic.help:
+    description: Use the /medic command
+    default: true
