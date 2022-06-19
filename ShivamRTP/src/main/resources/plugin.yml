@@ -1,0 +1,11 @@
+name: ${name}
+main: ${mainClass}
+author: ${author}
+description: ${description}
+version: ${version}
+api-version: 1.17
+
+commands:
+  rtp:
+    aliases: [wild, randomtp, wildtp]
+    description: Randomly teleports you to a safe location

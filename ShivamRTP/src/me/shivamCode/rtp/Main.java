@@ -9,6 +9,7 @@ import org.bukkit.ChatColor;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
+import org.bukkit.World.Environment;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
@@ -48,8 +49,7 @@ public class Main extends JavaPlugin implements Listener {
 				if (sender instanceof Player) {
 					Player p = (Player) sender;
 					rtp(p, 0, 10, true, !sender.isOp());
-				} else
-					sender.sendMessage(ChatColor.RED + "Only players can teleport themselves! Usage: /rtp [player]");
+				} else sender.sendMessage(ChatColor.RED + "Only players can teleport themselves! Usage: /rtp [player]");
 			}
 			if (args.length == 1) {
 				if (sender.isOp()) {
@@ -60,8 +60,7 @@ public class Main extends JavaPlugin implements Listener {
 					} catch (Exception e) {
 						sender.sendMessage(ChatColor.RED + "An error occured while finding player '" + args[0] + "'");
 					}
-				} else
-					sender.sendMessage(ChatColor.RED + "Usage: /rtp");
+				} else sender.sendMessage(ChatColor.RED + "Usage: /rtp");
 			}
 		}
 		return false;
@@ -95,10 +94,22 @@ public class Main extends JavaPlugin implements Listener {
 				int maxT = getConfig().getInt("rtpworlds." + w.getName() + ".maxtries", 50);
 				int x = r.nextInt(Math.abs(minX) + maxX) + minX;
 				int z = r.nextInt(Math.abs(minZ) + maxZ) + minZ;
-				int y = w.getHighestBlockYAt(x, z) + 1;
+				int y1 = w.getHighestBlockYAt(x, z) + 1;
+				if (w.getEnvironment().equals(Environment.NETHER)) {
+					for (int i = 253; i > 2; i--) {
+						if (w.getBlockAt(new Location(w, x, i, z)).getType().equals(Material.AIR)
+								&& !w.getBlockAt(new Location(w, x, i - 1, z)).getType().equals(Material.AIR)
+								&& w.getBlockAt(new Location(w, x, i + 1, z)).getType().equals(Material.AIR)
+								&& w.getBlockAt(new Location(w, x, i + 2, z)).getType().equals(Material.AIR)) {
+							y1 = i;
+							break;
+						}
+					}
+				}
+				final int y = y1;
 				boolean safe = true;
 				Material[] unsafeMaterials = { Material.LAVA, Material.WATER, Material.AIR, Material.FIRE,
-						Material.CACTUS, Material.SUGAR_CANE };
+						Material.CACTUS, Material.SUGAR_CANE, Material.NETHER_WART };
 				for (Material m : unsafeMaterials) if (w.getBlockAt(x, y - 2, z).getType().equals(m)) {
 					safe = false;
 					break;
@@ -119,8 +130,7 @@ public class Main extends JavaPlugin implements Listener {
 							p.setFallDistance(0);
 						}
 					}, 20);
-				} else
-					rtp(p, tries + 1, maxT, false);
+				} else rtp(p, tries + 1, maxT, false);
 			} else {
 				p.sendMessage(ChatColor.RED + "You cannot do that in this world!");
 				if (addToCooldown) rtpcd.remove(p.getUniqueId());
