@@ -2,7 +2,7 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
   <groupId>pro.shivam.mcplugins</groupId>
-  <artifactId>r</artifactId>
+  <artifactId>randomtp</artifactId>
   <version>1.1</version>
   <name>RandomTP</name>
   <description>Randomly teleports you to a safe location</description>
@@ -71,6 +71,28 @@
                 <argLine>-Dfile.encoding=UTF-8</argLine>
             </configuration>
         </plugin>
+           <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-shade-plugin</artifactId>
+            <version>3.2.4</version> <!-- Make sure to always use the latest version (https://maven.apache.org/plugins/maven-shade-plugin/) -->
+            <configuration>
+                <dependencyReducedPomLocation>${project.build.directory}/dependency-reduced-pom.xml</dependencyReducedPomLocation>
+                <relocations>
+                    <relocation>
+                        <pattern>io.papermc.lib</pattern>
+                        <shadedPattern>me.shivamCode.paperlib</shadedPattern> <!-- Replace this -->
+                    </relocation>
+                </relocations>
+            </configuration>
+            <executions>
+                <execution>
+                    <phase>package</phase>
+                    <goals>
+                        <goal>shade</goal>
+                    </goals>
+                </execution>
+            </executions>
+        </plugin>
     </plugins>
   </build>
   <repositories>
@@ -79,8 +101,17 @@
       <id>spigot-repo</id>
       <url>https://hub.spigotmc.org/nexus/content/repositories/snapshots/</url>
     </repository>
+        <repository>
+        <id>papermc</id>
+        <url>https://papermc.io/repo/repository/maven-public/</url>
+    </repository>
   </repositories>
-  <dependencies>
+  <dependencies>    <dependency>
+        <groupId>io.papermc</groupId>
+        <artifactId>paperlib</artifactId>
+        <version>1.0.7</version>
+        <scope>compile</scope>
+     </dependency>
     <!--This adds the Spigot API artifact to the build -->
     <dependency>
       <groupId>org.spigotmc</groupId>

@@ -1,0 +1,14 @@
+# If this is true, then the player won't be teleported to a location where the chunk has not generated yet.
+# default: false
+only-generated-chunks: false
+
+# Constraints for the teleport location
+rtpworlds:
+  world:
+    enabled: true
+    minx: -1500
+    maxx: 1500
+    minz: -1500
+    maxz: 1500
+    maxtries: 10
+    cooldown: 60
