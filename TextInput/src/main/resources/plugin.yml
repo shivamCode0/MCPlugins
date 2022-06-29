@@ -1,0 +1,9 @@
+name: ${name}
+main: ${mainClass}
+author: ${author}
+description: ${description}
+version: ${version}
+api-version: 1.17
+
+commands:
+  textinput:
