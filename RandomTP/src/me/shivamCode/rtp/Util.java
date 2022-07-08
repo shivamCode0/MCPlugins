@@ -71,8 +71,8 @@ public class Util {
 		}
 		if (tries >= maxTries) {
 			p.sendMessage(ChatColor.RED + "Internal error: Too many tries, please try again in 5 seconds.");
+			rtpcd.remove(p.getUniqueId());
 			if (addToCooldown) {
-				rtpcd.remove(p.getUniqueId());
 				rtpcd.put(p.getUniqueId(), 5);
 			}
 			return;
@@ -98,11 +98,15 @@ public class Util {
 //				}
 //				p.sendMessage("a" + x + " " + z + " " + w.getChunkAt(x, 5).isLoaded());
 				if (tries == 0) p.sendMessage("§8[§bRandomTP§8] §bFinding a safe teleport location...");
-				PaperLib.getChunkAtAsync(w, x, z, !cf.getBoolean("only-generated-chunks", false)).thenAccept(chunk -> {
-					if (chunk == null) {
-						rtp2(p, tries + 1, maxT, false);
-						return;
-					}
+				if (cf.getBoolean("only-generated-chunks", false) && !PaperLib.isChunkGenerated(w, x, z)) {
+					rtp2(p, tries + 1, maxT, false);
+					return;
+				}
+				PaperLib.getChunkAtAsync(w, x, z, true).thenAccept(chunk -> {
+//					if (chunk == null) {
+//						rtp2(p, tries + 1, maxT, false);
+//						return;
+//					}
 					int y1 = w.getHighestBlockYAt(x, z) + 1;
 					if (w.getEnvironment().equals(Environment.NETHER)) {
 						for (int i = 253; i > 2; i--) {

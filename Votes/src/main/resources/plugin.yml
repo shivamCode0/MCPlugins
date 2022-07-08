@@ -1,0 +1,20 @@
+name: ${name}
+main: ${mainClass}
+author: ${author}
+description: ${description}
+version: ${version}
+api-version: 1.17
+depend: [Votifier]
+
+commands:
+  votes:
+    usage: /votes
+    description: View your votes
+  vote:
+    usage: /vote
+    description: Vote for this server
+
+permissions:
+  votes.others:
+    description: "Allows you to see the votes of other players."
+    default: op

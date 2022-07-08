@@ -1,0 +1,16 @@
+name: ${name}
+main: ${mainClass}
+author: ${author}
+description: ${description}
+version: ${version}
+api-version: 1.17
+depend: [PlaceholderAPI]
+
+commands:
+  tipall:
+    description: Tip all online players.
+  tip:
+    usage: /tip
+    description: Get helpful server info
+  tipsreload:
+    description: Reload the config files.

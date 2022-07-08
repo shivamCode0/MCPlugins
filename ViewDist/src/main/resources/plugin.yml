@@ -1,0 +1,10 @@
+name: ${name}
+main: ${mainClass}
+author: ${author}
+description: ${description}
+version: ${version}
+api-version: 1.18
+
+commands:
+  setviewdistance:
+  updateviewdistance:

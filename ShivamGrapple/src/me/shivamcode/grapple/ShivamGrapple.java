@@ -40,12 +40,10 @@ public class ShivamGrapple extends JavaPlugin implements Listener {
 			public void run() {
 				try {
 					getghookcd.forEach((key, value) -> {
-						if (getghookcd.isEmpty())
-							return;
+						if (getghookcd.isEmpty()) return;
 						int newValue = value - 1;
 						getghookcd.remove(key);
-						if (newValue > 0)
-							getghookcd.put(key, newValue);
+						if (newValue > 0) getghookcd.put(key, newValue);
 					});
 				} catch (Exception e) {
 				}
@@ -57,8 +55,7 @@ public class ShivamGrapple extends JavaPlugin implements Listener {
 	public void onGrappleThrow(PlayerFishEvent e) {
 		Player p = e.getPlayer();
 		ItemStack i = p.getInventory().getItemInMainHand();
-		if (!(i.getItemMeta().getLore().get(4).contains("Grappling")))
-			return;
+		if (i.getItemMeta().getLore() == null || !(i.getItemMeta().getLore().get(4).contains("Grappling"))) return;
 		int power = Integer.parseInt(i.getItemMeta().getLore().get(5).split(": ")[1]) - 1;
 //		p.sendMessage("Power: " + power);
 		if (onCooldown.contains(p)) {
@@ -67,8 +64,7 @@ public class ShivamGrapple extends JavaPlugin implements Listener {
 			e.setCancelled(true);
 			return;
 		}
-		if (e.getState().equals(PlayerFishEvent.State.FISHING))
-			return;
+		if (e.getState().equals(PlayerFishEvent.State.FISHING)) return;
 		Location target = (Location) e.getHook().getLocation();
 		if (target == null) {
 			e.setCancelled(true);
@@ -79,37 +75,24 @@ public class ShivamGrapple extends JavaPlugin implements Listener {
 		i.setItemMeta((ItemMeta) im);
 		p.getInventory().setItemInMainHand(i);
 		Vector v = getVectorForPoints(p.getLocation(), target);
-		if (!nofall.contains(p))
-			nofall.add(p);
+		if (!nofall.contains(p)) nofall.add(p);
 //		if (v.getY() < 0)
 //			v.setY(0.3);
 
-		if (power == 0)
-			v = v.multiply(new Vector(1.2, 1.8, 1.2));
-		if (power == 1)
-			v = v.multiply(2.0);
-		if (power == 2)
-			v = v.multiply(8.0);
-		if (power == 3)
-			v = v.multiply(30.0);
+		if (power == 0) v = v.multiply(new Vector(1.2, 1.8, 1.2));
+		if (power == 1) v = v.multiply(2.0);
+		if (power == 2) v = v.multiply(8.0);
+		if (power == 3) v = v.multiply(30.0);
 
-		if (power == 0 && v.getY() < 0.6)
-			v.setY(0.6);
-		if (power == 1 && v.getY() < 0.9)
-			v.setY(0.9);
-		if (power == 2 && v.getY() < 1.2)
-			v.setY(1.2);
-		if (power == 3 && v.getY() < 1.5)
-			v.setY(1.5);
+		if (power == 0 && v.getY() < 0.6) v.setY(0.6);
+		if (power == 1 && v.getY() < 0.9) v.setY(0.9);
+		if (power == 2 && v.getY() < 1.2) v.setY(1.2);
+		if (power == 3 && v.getY() < 1.5) v.setY(1.5);
 
-		if (power == 0 && v.getY() > 1.5)
-			v.setY(1.5);
-		if (power == 1 && v.getY() > 1.4)
-			v.setY(1.4);
-		if (power == 2 && v.getY() > 1.8)
-			v.setY(1.8);
-		if (power == 3 && v.getY() > 2.2)
-			v.setY(2.2);
+		if (power == 0 && v.getY() > 1.5) v.setY(1.5);
+		if (power == 1 && v.getY() > 1.4) v.setY(1.4);
+		if (power == 2 && v.getY() > 1.8) v.setY(1.8);
+		if (power == 3 && v.getY() > 2.2) v.setY(2.2);
 
 		p.setVelocity(v);
 		onCooldown.add(p);
@@ -124,10 +107,8 @@ public class ShivamGrapple extends JavaPlugin implements Listener {
 
 	@EventHandler
 	public void onEntityDamage(EntityDamageEvent e) {
-		if (!(e.getEntity() instanceof Player))
-			return;
-		if (!e.getCause().equals(DamageCause.FALL))
-			return;
+		if (!(e.getEntity() instanceof Player)) return;
+		if (!e.getCause().equals(DamageCause.FALL)) return;
 		Player p = (Player) e.getEntity();
 		if (nofall.contains(p)) {
 			e.setCancelled(true);
@@ -210,8 +191,7 @@ public class ShivamGrapple extends JavaPlugin implements Listener {
 				} catch (Exception e) {
 					p.sendMessage("§cInvalid power.");
 				}
-			} else
-				p.sendMessage("§cUsage: /" + cmd.getName() + " <power>");
+			} else p.sendMessage("§cUsage: /" + cmd.getName() + " <power>");
 		} else if (cmd.getName().equalsIgnoreCase("grapplecooldown")) {
 
 			if (args.length == 1) {
@@ -227,8 +207,7 @@ public class ShivamGrapple extends JavaPlugin implements Listener {
 				} catch (Exception e) {
 					p.sendMessage("§cInvalid or error.");
 				}
-			} else
-				p.sendMessage("§cUsage: /" + cmd.getName() + " <power>");
+			} else p.sendMessage("§cUsage: /" + cmd.getName() + " <power>");
 		}
 
 		return false;

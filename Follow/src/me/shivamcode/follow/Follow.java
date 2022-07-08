@@ -54,7 +54,13 @@ public class Follow extends JavaPlugin {
 		stopPlayer(Bukkit.getPlayer(u));
 	}
 
+	public boolean doesAlert() {
+		return getConfig().getBoolean("alert-players", true);
+	}
+
 	public void onEnable() {
+		getConfig().options().copyDefaults(true);
+		saveConfig();
 		version = getDescription().getVersion();
 		suffix = ChatColor.DARK_GRAY + " (Follow " + version + ")";
 		Bukkit.getServer().getPluginManager().registerEvents(new FollowEvents(this), this);
@@ -67,8 +73,8 @@ public class Follow extends JavaPlugin {
 						Player t = Bukkit.getPlayer(v);
 						p.sendMessage(ChatColor.GREEN + "To stop following " + t.getDisplayName() + ChatColor.RESET
 								+ ChatColor.GREEN + ", use /stopfollow");
-						t.sendMessage("" + ChatColor.AQUA + p.getDisplayName() + ChatColor.RESET + ChatColor.GOLD
-								+ " is following you!" + suffix);
+						if (doesAlert()) t.sendMessage("" + ChatColor.AQUA + p.getDisplayName() + ChatColor.RESET
+								+ ChatColor.GOLD + " is following you!" + suffix);
 					} catch (Exception e) {
 						// TODO: add code here
 					}
@@ -95,9 +101,7 @@ public class Follow extends JavaPlugin {
 						p.getAttribute(Attribute.GENERIC_MAX_HEALTH)
 								.setBaseValue(t.getAttribute(Attribute.GENERIC_MAX_HEALTH).getBaseValue());
 						p.setHealth(t.getHealth());
-
 						p.setFoodLevel(t.getFoodLevel());
-
 						p.setGameMode(t.getGameMode());
 
 					} catch (Exception e) {
@@ -157,8 +161,8 @@ public class Follow extends JavaPlugin {
 
 					p.sendMessage(ChatColor.GREEN + "You are now following " + ChatColor.DARK_AQUA + ChatColor.BOLD
 							+ t.getDisplayName() + suffix);
-					t.sendMessage("" + ChatColor.AQUA + p.getDisplayName() + ChatColor.RESET + ChatColor.GOLD
-							+ " started following you!" + suffix);
+					if (doesAlert()) t.sendMessage("" + ChatColor.AQUA + p.getDisplayName() + ChatColor.RESET
+							+ ChatColor.GOLD + " started following you!" + suffix);
 				} catch (Exception e) {
 					sender.sendMessage(ChatColor.RED + "Could not find player!");
 				}

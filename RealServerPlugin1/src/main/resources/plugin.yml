@@ -1,0 +1,16 @@
+name: ${name}
+main: ${mainClass}
+author: ${author}
+description: ${description}
+version: ${version}
+api-version: 1.17
+depend: [Deaths, ProtocolLib, Votes]
+
+commands:
+  getmenu:
+  addcmd:
+  removecmd:
+  listcmd:
+  reloadcmd:
+  "":
+    description: helper for tab complete

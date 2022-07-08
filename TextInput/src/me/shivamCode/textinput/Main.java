@@ -3,6 +3,7 @@ package me.shivamCode.textinput;
 import java.util.Arrays;
 
 import org.apache.commons.lang.StringUtils;
+import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
@@ -94,6 +95,32 @@ public class Main extends JavaPlugin implements Listener {
 				return AnvilGUI.Response.close();
 			});
 			b.open(p);
+		} else if (cmd.getName().equalsIgnoreCase("commanddelay")) {
+			if (!(sender instanceof Player)) {
+				sender.sendMessage("§cYou must be a player to use this!");
+				return false;
+			}
+
+			Player p = (Player) sender;
+			if (args.length < 2) {
+				p.sendMessage("§cUsage: /commanddelay <delay in ticks> <...command>");
+				p.sendMessage("§cExample: /commanddelay 30 warp hub");
+				return false;
+			}
+			int ticksDelay = 0;
+
+			try {
+				ticksDelay = Integer.parseInt(args[0]);
+			} catch (NumberFormatException e) {
+				p.sendMessage("That is not a valid integer. Use /commanddelay to view usage.");
+				return false;
+			}
+			if (ticksDelay > 400) {
+				p.sendMessage("Delay must be less than 400 ticks. Use /commanddelay to view usage.");
+				return false;
+			}
+			String customCMD = StringUtils.join(Arrays.asList(args).subList(1, args.length), ' ');
+			Bukkit.getScheduler().scheduleSyncDelayedTask(this, () -> p.performCommand(customCMD), ticksDelay);
 		}
 		return false;
 	}

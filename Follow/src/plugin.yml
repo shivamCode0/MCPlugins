@@ -2,7 +2,7 @@ name: Follow
 main: me.shivamcode.follow.Follow
 author: shivamCode
 description: Spectate (follow) players
-version: 1.2
+version: 1.3
 api-version: 1.17
 
 commands:
