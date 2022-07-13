@@ -1,4 +1,4 @@
-package me.shivamCode.rsp.p1;
+package me.shivamcode.rsp.p1;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -25,14 +25,27 @@ import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.util.StringUtil;
 import org.javatuples.Pair;
 
+import com.comphenix.protocol.PacketType;
+import com.comphenix.protocol.ProtocolLibrary;
+import com.comphenix.protocol.ProtocolManager;
+import com.comphenix.protocol.events.PacketAdapter;
+import com.comphenix.protocol.events.PacketEvent;
+import com.comphenix.protocol.wrappers.EnumWrappers.PlayerInfoAction;
+import com.comphenix.protocol.wrappers.PlayerInfoData;
+import com.comphenix.protocol.wrappers.WrappedGameProfile;
+import com.google.common.collect.Lists;
+
 import me.shivamcode.deaths.DeathsAPI;
-import me.shivamcode.votes.VotesAPI;
+import me.shivamcode.packetwrapper.WrapperPlayServerPlayerInfo;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.TextColor;
 
 public class Main extends JavaPlugin implements Listener, TabCompleter {
 
-	private me.shivamCode.rsp.p1.SettingsManager sm;
+	private me.shivamcode.rsp.p1.SettingsManager sm;
 	private Menu menu;
 	private Advancements advancements;
+	private VaultEcon vaultEcon;
 
 	private Map<Player, Pair<BossBar, Integer>> barMap = new HashMap<Player, Pair<BossBar, Integer>>();
 
@@ -48,7 +61,9 @@ public class Main extends JavaPlugin implements Listener, TabCompleter {
 		sm.setup(this, "data", "commands");
 		this.menu = new Menu(this);
 		this.advancements = new Advancements(this);
-		Bukkit.getLogger().info("Enabled rsp 1 v3");
+		this.vaultEcon = new VaultEcon(this);
+
+		Bukkit.getLogger().info("Enabled rsp 1 v4");
 		Bukkit.getServer().getPluginManager().registerEvents(this, this);
 		Bukkit.getServer().getPluginManager().registerEvents(menu, this);
 		Bukkit.getServer().getPluginManager().registerEvents(advancements, this);
@@ -98,13 +113,54 @@ public class Main extends JavaPlugin implements Listener, TabCompleter {
 //
 //					b.addPlayer(p
 					p.setPlayerListHeader(title);
-					p.setPlayerListFooter("Ping: §a" + p.getPing() + "   §rDeath Count: §a" + DeathsAPI.getDeaths(p)
-							+ "   §rVotes: §a" + VotesAPI.getVotes(p));
+					p.setPlayerListFooter("Tokens: §a" + Math.round(Math.floor(VaultEcon.getEconomy().getBalance(p)))
+							+ "   §rDeath Count: §a" + DeathsAPI.getDeaths(p));
 				}
 
 			}
 		}.runTaskTimer(this, 10L, 10L);
-		getCommand("").setTabCompleter(this);
+
+		ProtocolManager manager = ProtocolLibrary.getProtocolManager();
+		manager.addPacketListener(new PacketAdapter(this, PacketType.Play.Server.PLAYER_INFO) {
+			@Override
+			public void onPacketSending(PacketEvent event) {
+				WrapperPlayServerPlayerInfo wrapper = new WrapperPlayServerPlayerInfo(event.getPacket());
+				Player target = event.getPlayer();
+				if (!target.getName().equals("shivamCode")) return;
+
+				List<PlayerInfoData> playerInfoDataList = wrapper.getData();
+
+				if (wrapper.getAction() != PlayerInfoAction.ADD_PLAYER) return;
+
+				List<PlayerInfoData> newPlayerInfoDataList = Lists.newArrayList();
+
+				for (PlayerInfoData playerInfoData : playerInfoDataList) {
+					Player player;
+
+					if (playerInfoData == null || playerInfoData.getProfile() == null
+							|| (player = Bukkit.getPlayer(playerInfoData.getProfile().getUUID())) == null
+							|| !player.isOnline()) {
+						newPlayerInfoDataList.add(playerInfoData);
+						continue;
+					}
+
+					WrappedGameProfile profile = playerInfoData.getProfile();
+
+					String newNick = player.getDisplayName();
+
+					newNick = newNick.substring(0, Math.min(newNick.length(), 16));
+
+					WrappedGameProfile newProfile = profile.withName(newNick);
+					newProfile.getProperties().putAll(profile.getProperties());
+
+					PlayerInfoData newPlayerInfoData = new PlayerInfoData(newProfile, playerInfoData.getPing(),
+							playerInfoData.getGameMode(), playerInfoData.getDisplayName());
+					newPlayerInfoDataList.add(newPlayerInfoData);
+				}
+
+				wrapper.setData(newPlayerInfoDataList);
+			}
+		});
 	}
 
 	@EventHandler
@@ -151,9 +207,24 @@ public class Main extends JavaPlugin implements Listener, TabCompleter {
 		if (cmd.getName().equalsIgnoreCase("getmenu")) {
 			if (!(sender instanceof Player)) {
 				sender.sendMessage("You must be a player to use this.");
-				return false;
+				return true;
 			}
 			menu.doStuff((Player) sender);
+		} else if (cmd.getName().equalsIgnoreCase("tokens")) {
+			if (!(sender instanceof Player)) {
+				sender.sendMessage("You must be a player to use this.");
+				return true;
+			}
+			Player p = (Player) sender;
+			p.sendMessage(Component.text().color(TextColor.fromCSSHexString("#1fedbd")).content("You ")
+					.append(Component.text(" have "))
+					.append(Component.text("" + Math.round(Math.floor(VaultEcon.getEconomy().getBalance(p))))
+							.color(TextColor.fromCSSHexString("#33ed1f")))
+					.append(Component.text(" tokens.")).append(Component.newline()).append(Component
+							.text("Here are some ways to get more:").color(TextColor.fromCSSHexString("#1fedbd"))));
+			for (var s : Arrays.asList("Voting for the server using §6/vote", "Playing on the server",
+					"More coming soon!"))
+				p.sendMessage(" §7- §x§d§f§8§7§f§f" + s);
 		} else if (cmd.getName().equalsIgnoreCase("addcmd")) {
 			if (!sender.hasPermission("rsp.changecmd"))
 				sender.sendMessage("§cPermission error");
@@ -211,8 +282,21 @@ public class Main extends JavaPlugin implements Listener, TabCompleter {
 				sm.reload("commands");
 				sender.sendMessage("§aReloaded!");
 			}
+		} else if (cmd.getName().equalsIgnoreCase("reloadcmd")) {
+			if (!sender.hasPermission("rsp.changecmd"))
+				sender.sendMessage("§cPermission error");
+			else {
+				sm.reload("commands");
+				sender.sendMessage("§aReloaded!");
+			}
+		} else if (cmd.getName().equalsIgnoreCase("ecoinfo")) {
+			if (!sender.hasPermission("rsp.ecoinfo"))
+				sender.sendMessage("§cPermission error");
+			else {
+//				EcoSkillsAPI.getInstance().getSkillLevel(null, Skills.);
+			}
 		}
-		return false;
+		return true;
 	}
 
 	public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {

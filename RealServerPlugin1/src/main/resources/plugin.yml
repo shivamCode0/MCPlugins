@@ -4,7 +4,7 @@ author: ${author}
 description: ${description}
 version: ${version}
 api-version: 1.17
-depend: [Deaths, ProtocolLib, Votes]
+depend: [Deaths, ProtocolLib, Votes2, Vault]
 
 commands:
   getmenu:
@@ -12,5 +12,7 @@ commands:
   removecmd:
   listcmd:
   reloadcmd:
-  "":
-    description: helper for tab complete
+  tokens:
+    usage: /tokens
+    description: View how many tokens you have
+    aliases: [token, tokenbal]

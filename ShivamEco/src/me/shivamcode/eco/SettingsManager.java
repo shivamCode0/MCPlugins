@@ -1,8 +1,9 @@
-package me.shivamCode.rsp.p1;
+package me.shivamcode.eco;
 
 import java.io.File;
 import java.util.HashMap;
 
+import org.apache.commons.io.FileUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
@@ -29,7 +30,15 @@ public class SettingsManager {
 			File file = new File(p.getDataFolder(), fileName + ".yml");
 			if (!file.exists()) {
 				try {
-					file.createNewFile();
+					FileUtils.createParentDirectories(file);
+					var resource = p.getResource(fileName + ".yml");
+					if (resource != null) {
+						Bukkit.getLogger().info("Copying default " + fileName + ".yml");
+						FileUtils.copyInputStreamToFile(resource, file);
+					} else {
+						Bukkit.getLogger().info("Creating file at " + file.getAbsolutePath());
+						file.createNewFile();
+					}
 				} catch (Exception e) {
 					Bukkit.getServer().getLogger().severe("Could not create " + fileName + ".yml");
 					e.printStackTrace();
@@ -41,6 +50,7 @@ public class SettingsManager {
 			fileConfs.put(fileName, fileConf);
 
 			fileConf.options().copyDefaults(true);
+			fileConf.options().pathSeparator('⭐');
 			save(fileName);
 		}
 
@@ -50,7 +60,7 @@ public class SettingsManager {
 		return fileConfs.get(fileName);
 	}
 
-	public void save(String fileName) {
+	public void saveOne(String fileName) {
 		try {
 			fileConfs.get(fileName).save(files.get(fileName));
 		} catch (Exception e) {
@@ -58,8 +68,25 @@ public class SettingsManager {
 		}
 	}
 
-	public void reload(String fileName) {
+	public void save(String... fileNames) {
+		for (String fileName : fileNames) saveOne(fileName);
+	}
+
+	public void saveAll() {
+		for (String fileName : files.keySet()) saveOne(fileName);
+	}
+
+	public void reloadOne(String fileName) {
 		fileConfs.put(fileName, YamlConfiguration.loadConfiguration(files.get(fileName)));
+		fileConfs.get(fileName).options().pathSeparator('⭐');
+	}
+
+	public void reload(String... fileNames) {
+		for (String fileName : fileNames) reloadOne(fileName);
+	}
+
+	public void reloadAll() {
+		for (String fileName : files.keySet()) reloadOne(fileName);
 	}
 
 	public PluginDescriptionFile getDescription() {

@@ -1,6 +1,8 @@
 package me.shivamcode.votes;
 
 import java.util.HashMap;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
@@ -9,10 +11,13 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.scheduler.BukkitRunnable;
 
 import com.vexsoftware.votifier.model.VotifierEvent;
 
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.event.ClickEvent;
+import net.kyori.adventure.text.event.HoverEvent;
 import net.kyori.adventure.text.format.TextColor;
 import net.kyori.adventure.text.format.TextDecoration;
 
@@ -21,6 +26,8 @@ public class Main extends JavaPlugin implements Listener {
 	private SettingsManager sm;
 	private Util u;
 
+	private Map<String, Integer> vcd = new ConcurrentHashMap<String, Integer>();
+
 	public void onEnable() {
 		sm = SettingsManager.getInstance();
 		sm.setup(this, "playerdata");
@@ -28,6 +35,14 @@ public class Main extends JavaPlugin implements Listener {
 		u.setup(this);
 		Bukkit.getLogger().info("Enabled Votes");
 		Bukkit.getServer().getPluginManager().registerEvents(this, this);
+
+		new BukkitRunnable() {
+			@Override
+			public void run() {
+				vcd.replaceAll((k, v) -> v.intValue() - 1);
+				vcd.entrySet().removeIf(e -> e.getValue() <= 0);
+			}
+		}.runTaskTimerAsynchronously(this, 20L, 20L);
 	}
 
 	@EventHandler
@@ -39,16 +54,32 @@ public class Main extends JavaPlugin implements Listener {
 		var map = new HashMap<String, Integer>(u.getPlayerMap(pName));
 
 		map.put(causeID, map.getOrDefault(causeID, 0) + 1);
+		sm.get("playerdata").getConfigurationSection("player-votes").set(pName.toLowerCase().replace('.', '暕'), -1);
 		sm.get("playerdata").getConfigurationSection("player-votes").set(pName.toLowerCase().replace('.', '暕'), map);
 		sm.save("playerdata");
 		sm.reload("playerdata");
 
-		Bukkit.broadcast(Component.text().content(pName).append(Component.space())
+		var c = (Component.text().content(pName).append(Component.space())
 				.append(gradient("has voted for the server on", TextColor.fromCSSHexString("#6AFB8A"),
 						TextColor.fromCSSHexString("#FDD17D")))
 				.append(Component.space()).append(Component.text(cause).color(TextColor.fromCSSHexString("#b833ff")))
 				.append(Component.text("!")).build());
+
+		if (!vcd.containsKey(pName)) {
+			Bukkit.broadcast(c);
+			vcd.put(pName, 120);
+		} else {
+			Player p = Bukkit.getPlayer(pName);
+			if (p != null) p.sendMessage(c);
+		}
 	}
+
+//	private void print(Component c) {
+//		Player p = Bukkit.getPlayer("shivamCode");
+//		if (p == null)
+//			Bukkit.getServer().getLogger().info(c.toString());
+//		else p.sendMessage(c);
+//	}
 
 	public boolean onCommand(CommandSender s, Command cmd, String commandLabel, String[] args) {
 
@@ -75,6 +106,19 @@ public class Main extends JavaPlugin implements Listener {
 					else s.sendMessage("§cThat player could not be found.");
 				}
 			} else if (args.length > 1) s.sendMessage("§cUsage: /votes <player>");
+		} else if (cmd.getName().equalsIgnoreCase("vote")) {
+			var c = Component.text().content("Thank you for supporting the server!")
+					.color(TextColor.fromCSSHexString("#ff00a2")).append(Component.newline())
+					.append(Component.text("To vote, go to "))
+					.append(Component.text("mc.shivamgames.ga/vote (Click here)")
+							.clickEvent(ClickEvent.openUrl("https://mc.shivamgames.ga/vote"))
+							.hoverEvent(HoverEvent.showText(Component.text().content("Open ")
+									.append(Component.text("https://mc.shivamgames.ga/vote")
+											.decorate(TextDecoration.ITALIC))
+									.asComponent()))
+							.color(TextColor.fromCSSHexString("#cbf542")))
+					.append(Component.text("."));
+			s.sendMessage(c);
 		}
 		return true;
 	}

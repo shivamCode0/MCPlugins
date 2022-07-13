@@ -32,7 +32,7 @@ public class Util {
 	}
 
 	public void sendVoteInfo(CommandSender s, Player p) {
-		var map = getPlayerMap(p);
+		var map = getPlayerMap(p.getName());
 
 		var sorted1 = map.entrySet().stream().sorted((new Comparator<Entry<String, Integer>>() {
 			public int compare(Entry<String, Integer> i1, Entry<String, Integer> i2) {
@@ -61,6 +61,7 @@ public class Util {
 	}
 
 	public Map<String, Integer> getPlayerMap(String p) {
+		p = p.toLowerCase().replace('暕', '.');
 		var pVotes = sm.get("playerdata").getConfigurationSection("player-votes");
 		if (pVotes.getConfigurationSection(p) == null) pVotes.createSection(p);
 		var a = convert(pVotes.getConfigurationSection(p).getValues(false));
@@ -68,7 +69,7 @@ public class Util {
 				.collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));
 	}
 
-	public Map<String, Integer> getPlayerMap(Player p) {
-		return getPlayerMap(p.getName().toLowerCase().replace('暕', '.'));
-	}
+//	public Map<String, Integer> getPlayerMap(Player p) {
+//		return getPlayerMap(p.getName());
+//	}
 }

@@ -11,7 +11,7 @@ public class VotesAPI {
 	 * @return death count
 	 */
 	public static int getVotes(Player p) {
-		return Util.getInstance().getPlayerMap(p).values().stream().reduce(0, Integer::sum);
+		return Util.getInstance().getPlayerMap(p.getName()).values().stream().reduce(0, Integer::sum);
 	}
 
 	/**
@@ -22,7 +22,7 @@ public class VotesAPI {
 	 * @return death count
 	 */
 	public static int getVotes(Player p, String platform) {
-		return Util.getInstance().getPlayerMap(p).get(platform.toLowerCase());
+		return Util.getInstance().getPlayerMap(p.getName()).get(platform.toLowerCase());
 	}
 
 }

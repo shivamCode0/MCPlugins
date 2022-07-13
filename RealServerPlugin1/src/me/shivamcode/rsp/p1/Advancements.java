@@ -1,4 +1,4 @@
-package me.shivamCode.rsp.p1;
+package me.shivamcode.rsp.p1;
 
 import java.util.ArrayList;
 import java.util.HashMap;
