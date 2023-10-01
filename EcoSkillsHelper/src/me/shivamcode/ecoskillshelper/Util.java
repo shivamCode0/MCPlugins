@@ -31,8 +31,13 @@ public class Util {
 		return p;
 	}
 
+	public static void sendMessage(CommandSender s, String s2, boolean prefix) {
+		if (!prefix) sendMessage(s, s2);
+		else s.sendMessage("§bEcoSkillsHelper §8» §r" + s2);
+	}
+
 	public static void sendMessage(CommandSender s, String s2) {
-		s.sendMessage("§bEcoSkillsHelper §8» §r" + s2);
+		s.sendMessage(s2);
 	}
 
 	public static int parseInt(String s, String fieldName) throws InvalidFieldException {
@@ -44,8 +49,7 @@ public class Util {
 	}
 
 	public static <T> T nullCheck(T t, String fieldName) throws InvalidFieldException {
-		if (t == null)
-			throw new InvalidFieldException(fieldName);
+		if (t == null) throw new InvalidFieldException(fieldName);
 		else return t;
 	}
 }

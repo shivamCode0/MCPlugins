@@ -7,6 +7,7 @@ import java.util.Map.Entry;
 import java.util.stream.Collectors;
 
 import org.apache.commons.lang.StringUtils;
+import org.bukkit.OfflinePlayer;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
@@ -59,9 +60,9 @@ public class Util {
 		return StringUtils.join(frags, " ");
 	}
 
-	public Map<String, Integer> getPlayerMap(Player p) {
+	public Map<String, Integer> getPlayerMap(OfflinePlayer player) {
 		var pDeaths = sm.get("playerdata").getConfigurationSection("player-deaths");
-		String id = p.getUniqueId().toString();
+		String id = player.getUniqueId().toString();
 		if (pDeaths.getConfigurationSection(id) == null) pDeaths.createSection(id);
 		return convert(pDeaths.getConfigurationSection(id).getValues(false));
 	}

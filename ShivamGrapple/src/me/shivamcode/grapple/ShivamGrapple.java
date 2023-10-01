@@ -2,8 +2,6 @@ package me.shivamcode.grapple;
 
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.HashMap;
-import java.util.UUID;
 
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -29,26 +27,26 @@ public class ShivamGrapple extends JavaPlugin implements Listener {
 	private ArrayList<Player> onCooldown = new ArrayList<Player>();
 
 	// Map to store cooldowns for getting grappling hooks
-	public HashMap<UUID, Integer> getghookcd = new HashMap<UUID, Integer>();
+//	public HashMap<UUID, Integer> getghookcd = new HashMap<UUID, Integer>();
 
 	int cooldown = 40;
 
 	public void onEnable() {
 		Bukkit.getServer().getPluginManager().registerEvents(this, this);
-		Bukkit.getScheduler().scheduleSyncRepeatingTask(this, new Runnable() {
-			@Override
-			public void run() {
-				try {
-					getghookcd.forEach((key, value) -> {
-						if (getghookcd.isEmpty()) return;
-						int newValue = value - 1;
-						getghookcd.remove(key);
-						if (newValue > 0) getghookcd.put(key, newValue);
-					});
-				} catch (Exception e) {
-				}
-			}
-		}, 20, 20);
+//		Bukkit.getScheduler().scheduleSyncRepeatingTask(this, new Runnable() {
+//			@Override
+//			public void run() {
+//				try {
+//					getghookcd.forEach((key, value) -> {
+//						if (getghookcd.isEmpty()) return;
+//						int newValue = value - 1;
+//						getghookcd.remove(key);
+//						if (newValue > 0) getghookcd.put(key, newValue);
+//					});
+//				} catch (Exception e) {
+//				}
+//			}
+//		}, 20, 20);
 	}
 
 	@EventHandler
@@ -58,7 +56,7 @@ public class ShivamGrapple extends JavaPlugin implements Listener {
 		if (i.getItemMeta().getLore() == null || !(i.getItemMeta().getLore().get(4).contains("Grappling"))) return;
 		int power = Integer.parseInt(i.getItemMeta().getLore().get(5).split(": ")[1]) - 1;
 //		p.sendMessage("Power: " + power);
-		if (onCooldown.contains(p)) {
+		if (onCooldown.contains(p) && !p.hasPermission("shivam.grapple.nocooldown")) {
 			p.sendMessage("§cThe grappling hook is on a cooldown of "
 					+ (Math.round(((double) cooldown / 20d) * 100.0) / 100.0) + " seconds.");
 			e.setCancelled(true);
@@ -152,14 +150,14 @@ public class ShivamGrapple extends JavaPlugin implements Listener {
 					}
 					boolean checkCooldown = !p.isOp();
 					boolean addToCooldown = true;
-					if (checkCooldown && getghookcd.containsKey(p.getUniqueId())) {
-						p.sendMessage("§8[§aServer§8] §cYou have to wait " + getghookcd.get(p.getUniqueId())
-								+ " seconds before you get a grappling hook.");
-						return false;
-					} else if (addToCooldown) {
-						int cooldown = 600;
-						getghookcd.put(p.getUniqueId(), cooldown);
-					}
+//					if (checkCooldown && getghookcd.containsKey(p.getUniqueId())) {
+//						p.sendMessage("§8[§aServer§8] §cYou have to wait " + getghookcd.get(p.getUniqueId())
+//								+ " seconds before you get a grappling hook.");
+//						return false;
+//					} else if (addToCooldown) {
+//						int cooldown = 600;
+//						getghookcd.put(p.getUniqueId(), cooldown);
+//					}
 					String gName = "Error";
 
 					switch (power) {

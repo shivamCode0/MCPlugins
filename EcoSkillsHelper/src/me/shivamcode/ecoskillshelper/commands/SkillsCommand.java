@@ -25,8 +25,12 @@ public class SkillsCommand extends AbstractCommand {
 	public void run(CommandSender sender, List<String> args) throws UsageException, InvalidFieldException {
 		if (args.size() != 1) throw new UsageException();
 
-		Player p = Util.getPlayer(args.get(0));
-		Util.sendMessage(sender, "§bSkills for §r" + p.getDisplayName() + "§r:");
+		var p = Bukkit.getOfflinePlayerIfCached(args.get(0));
+		if (p == null) throw new InvalidFieldException("player");
+		if (!(p.hasPlayedBefore())) throw new InvalidFieldException("player");
+
+		Util.sendMessage(sender,
+				"§bSkills for §r" + (p.isOnline() ? ((Player) p).getDisplayName() : p.getName()) + "§r:");
 		var api = EcoSkillsAPI.getInstance();
 		for (var s : Skills.values()) {
 			int level = api.getSkillLevel(p, s) + 1;

@@ -1,4 +1,4 @@
-package me.shivamCode.betterexplosions;
+package me.shivamcode.betterexplosions;
 
 import java.util.Random;
 

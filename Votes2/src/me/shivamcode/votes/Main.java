@@ -116,9 +116,9 @@ public class Main extends JavaPlugin implements Listener {
 
 		VaultEcon.getEconomy().depositPlayer(pName, tokens);
 
-		if (dailyAlready == 0) {
+		if (dailyAlready == 0 && p != null) {
 			getServer().dispatchCommand(getServer().getConsoleSender(),
-					"excellentcrates give " + p.getName() + " vote");
+					"excellentcrates key give " + p.getName() + " vote_key 1");
 		}
 
 		var c = ((p == null ? Component.text().content(pName) : Component.text().append(p.displayName()))
@@ -131,7 +131,7 @@ public class Main extends JavaPlugin implements Listener {
 						.color(TextColor.color(0xDF87FF)))
 				.append(Component.text("!")).build());
 
-		if (!vcd.containsKey(pName) && false) {
+		if (!vcd.containsKey(pName)) {
 			Bukkit.broadcast(c);
 			vcd.put(pName, 120);
 		} else if (p != null) p.sendMessage(c);
@@ -149,14 +149,12 @@ public class Main extends JavaPlugin implements Listener {
 
 		if (cmd.getName().equalsIgnoreCase("votes")) {
 			if (args.length == 0) {
-				if (s instanceof Player)
-					u.sendVoteInfo(s, (Player) s);
+				if (s instanceof Player) u.sendVoteInfo(s, (Player) s);
 				else s.sendMessage("§cUsage: /votes <player>");
 
 			} else if (args.length == 1) {
 				if (!s.hasPermission("votes.others")) {
-					if (s instanceof Player)
-						u.sendVoteInfo(s, (Player) s);
+					if (s instanceof Player) u.sendVoteInfo(s, (Player) s);
 					else s.sendMessage("§cYou don't have permission to view other players' votes.");
 				} else {
 					Player p = null;
@@ -165,8 +163,7 @@ public class Main extends JavaPlugin implements Listener {
 					} catch (Exception e) {
 						s.sendMessage("§cThat player could not be found.");
 					}
-					if (p != null)
-						u.sendVoteInfo(s, p);
+					if (p != null) u.sendVoteInfo(s, p);
 					else s.sendMessage("§cThat player could not be found.");
 				}
 			} else if (args.length > 1) s.sendMessage("§cUsage: /votes <player>");
@@ -179,15 +176,17 @@ public class Main extends JavaPlugin implements Listener {
 				s.sendMessage("done");
 			}
 		} else if (cmd.getName().equalsIgnoreCase("vote")) {
+			String pname = null;
+			if (s instanceof Player) pname = ((Player) s).getName();
+			String url = pname == null ? "https://mc.shivamgames.ga/vote"
+					: "https://mc.shivamgames.ga/viewvotes?u=" + pname;
+
 			var c = Component.text().content("Thank you for supporting the server!")
 					.color(TextColor.fromCSSHexString("#ff00a2")).append(Component.newline())
 					.append(Component.text("To vote, go to "))
-					.append(Component.text("mc.shivamgames.ga/vote (Click here)")
-							.clickEvent(ClickEvent.openUrl("https://mc.shivamgames.ga/vote"))
+					.append(Component.text("mc.shivamgames.ga/vote (Click here)").clickEvent(ClickEvent.openUrl(url))
 							.hoverEvent(HoverEvent.showText(Component.text().content("Open ")
-									.append(Component.text("https://mc.shivamgames.ga/vote")
-											.decorate(TextDecoration.ITALIC))
-									.asComponent()))
+									.append(Component.text(url).decorate(TextDecoration.ITALIC)).asComponent()))
 							.color(TextColor.fromCSSHexString("#cbf542")))
 					.append(Component.text("."));
 			s.sendMessage(c);

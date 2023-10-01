@@ -58,15 +58,15 @@ public class Main extends JavaPlugin implements Listener {
 							// Make sure players have not been hidden when getting the player count
 //							boolean playersVisible = ping.isPlayersVisible();
 
-							String ip = getIP(event.getPlayer());
-							var l_temp = sm.get("pinginfo").getStringList(ip);
-							l_temp = new ArrayList<String>(l_temp);
-							String username = l_temp.size() == 0 ? null : String.join(", ", l_temp);
+//							String ip = getIP(event.getPlayer());
+//							var l_temp = sm.get("pinginfo").getStringList(ip);
+//							l_temp = new ArrayList<String>(l_temp);
+//							String username = l_temp.size() == 0 ? null : String.join(", ", l_temp);
 //							Bukkit.getLogger().info(l_temp.toString());
 //							Bukkit.getLogger().info(username);
 //							Bukkit.getLogger().info(
 //									"Got ping from " + ip + (username == null ? "" : " (likely " + username + ")"));
-							ping.setPlayersMaximum(94);
+//							ping.setPlayersMaximum(94);
 
 							String line2 = "§x§f§f§1§a§0§b§lT§x§d§b§2§f§3§0§le§x§b§7§4§5§5§4§lr§x§9§3§5§a§7§9§lr§x§7§0§7§0§9§d§la§x§4§c§8§5§c§2§ll§x§2§8§9§b§e§7§li§x§1§c§a§d§f§3§lt§x§4§0§b§8§d§1§lh §x§6§4§c§4§a§e§lC§x§8§8§d§0§8§c§lu§x§a§b§d§b§6§9§ls§x§c§f§e§7§4§6§lt§x§f§3§f§2§2§4§lo§x§f§c§e§3§2§f§lm"
 									+ " §x§f§8§c§6§5§2§lB§x§f§4§a§8§7§4§li§x§f§0§8§b§9§7§lo§x§e§b§6§e§b§a§lm§x§e§7§5§1§d§c§le§x§e§3§3§4§f§f§ls"
@@ -75,12 +75,31 @@ public class Main extends JavaPlugin implements Listener {
 							String advAd = "§r§x§c§3§f§b§f§f§l1§x§b§f§f§6§f§d§l,§x§b§c§f§1§f§a§l0§x§b§8§e§b§f§8§l0§x§b§5§e§6§f§6§l0§x§b§1§e§1§f§4§l+ §x§a§d§d§c§f§1§lN§x§a§a§d§7§e§f§le§x§a§6§d§1§e§d§lw §x§a§3§c§c§e§a§lA§x§9§f§c§7§e§8§ld§x§9§b§c§2§e§6§lv§x§9§8§b§d§e§3§la§x§9§4§b§7§e§1§ln§x§9§1§b§2§d§f§lc§x§8§d§a§d§d§d§le§x§8§9§a§8§d§a§lm§x§8§6§a§3§d§8§le§x§8§2§9§d§d§6§ln§x§7§f§9§8§d§3§lt§x§7§b§9§3§d§1§ls";
 							String line1feature = "" + advAd;
 
-							if (l_temp.size() == 1) {
-								line1feature = randomGradient("Welcome " + l_temp.get(0), l_temp.get(0).length() < 13);
-//								line2 = "§x§f§b§2§e§2§e§lC§x§e§f§4§c§4§e§lu§x§e§3§6§b§6§e§ls§x§d§7§8§9§8§e§lt§x§c§b§a§7§a§d§lo§x§b§f§c§6§c§d§lm §x§b§3§e§4§e§d§lW§x§a§6§f§3§f§5§lo§x§9§9§f§3§e§5§lr§x§8§c§f§3§d§5§ll§x§7§f§f§2§c§6§ld §x§7§2§f§2§b§6§lG§x§6§5§f§2§a§6§le§x§5§8§f§2§9§6§ln"
-//										+ "§r | " + advAd;
-								line2 = randomGradient("Custom World Gen", true) + "§r | " + advAd;
+							for (int i = 0; i < 4; i++) Math.random(); // fix random
+
+							if (Math.random() > 0.4) {
+								line1feature = "§x§0§0§f§b§6§42§x§0§5§f§a§6§f0§x§0§a§f§8§7§a0§x§0§e§f§7§8§5+ §x§1§3§f§5§9§0N§x§1§8§f§4§9§be§x§1§d§f§2§a§6w"
+										+ " §x§2§2§f§1§b§1E§x§2§6§f§0§b§bn§x§2§b§e§e§c§6c§x§3§0§e§d§d§1h§x§3§5§e§b§d§ca§x§3§9§e§a§e§7n§x§3§e§e§8§f§2t§x§4§3§e§7§f§ds";
 							}
+							{
+								String a1 = "§b1.19 Update§r §f✢ §c§lShivamGames";
+								ping.setVersionName(
+										"§e§l§m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯>§r                                   §r" + a1
+												+ " §a✔");
+							}
+
+							if (Math.random() > 0.3) {
+								String a1 = randomGradient("Custom Skills & Stats", true);
+								String a2 = randomGradient("80+ Biomes & Revamped Nether", false);
+								line2 = a1 + "§r §f| §r" + a2;
+							}
+
+//							if (l_temp.size() == 1) {
+//								line1feature = randomGradient("Welcome " + l_temp.get(0), l_temp.get(0).length() < 13);
+////								line2 = "§x§f§b§2§e§2§e§lC§x§e§f§4§c§4§e§lu§x§e§3§6§b§6§e§ls§x§d§7§8§9§8§e§lt§x§c§b§a§7§a§d§lo§x§b§f§c§6§c§d§lm §x§b§3§e§4§e§d§lW§x§a§6§f§3§f§5§lo§x§9§9§f§3§e§5§lr§x§8§c§f§3§d§5§ll§x§7§f§f§2§c§6§ld §x§7§2§f§2§b§6§lG§x§6§5§f§2§a§6§le§x§5§8§f§2§9§6§ln"
+////										+ "§r | " + advAd;
+//								line2 = randomGradient("Custom World Gen", true) + "§r | " + advAd;
+//							}
 
 							ping.setMotD(
 									"§x§4§8§e§7§e§dm§x§6§a§e§b§f§0c§x§8§c§e§f§f§3.§x§a§e§f§3§f§6s§x§d§0§f§8§f§9h§x§f§2§f§c§f§ci§x§f§d§e§2§e§2v§x§f§e§b§a§b§aa§x§f§e"
@@ -88,14 +107,15 @@ public class Main extends JavaPlugin implements Listener {
 											+ "§r§6 ⛏ " + line1feature + "\n" + line2);
 //							ping.setVersionName(
 //									"§#48e7ed§l§nS§#7eeef2§l§nh§#b5f4f7§l§ni§#ebfbfb§l§nv§#fdd2d2§l§na§#fe9191§l§nm§#ff5050§nG§#fd3632§na§#f86958§nm§#f29d7e§ne§#edd0a4§ns §r§#00ff00✔");
-							ping.setVersionName(
-									"§e§l§m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯>§r                                 §r§b1.19 Update§r §f✢ §c§lShivamGames §a✔");
+
 							int playerCount = ping.getPlayersOnline();
 							ping.setPlayers(Arrays
 									.asList((playerCount == 1 ? "1 player online" : playerCount + " players online"),
 											"§aCompatible version")
 									.stream().map(v -> new WrappedGameProfile(UUID.randomUUID(), v))
 									.collect(Collectors.toList()));
+							ping.setPlayersOnline(ping.getPlayersOnline() + 3);
+							ping.setPlayersMaximum(50);
 //							ping.setVersionName("test");
 
 //							Hex Color #1
@@ -123,8 +143,7 @@ public class Main extends JavaPlugin implements Listener {
 		Player p = e.getPlayer();
 		String ip = getIP(p);
 		var l = sm.get("pinginfo").getStringList(ip);
-		if (l == null)
-			l = Arrays.asList(p.getName());
+		if (l == null) l = Arrays.asList(p.getName());
 		else {
 			if (l.contains(p.getName())) return;
 			l = new ArrayList<String>(l);
@@ -163,8 +182,8 @@ public class Main extends JavaPlugin implements Listener {
 				? LegacyComponentSerializer.legacy('§')
 						.serialize(gradient(s, getRandomElement(randomColors1), getRandomElement(randomColors2),
 								TextDecoration.BOLD))
-				: LegacyComponentSerializer.legacy('§').serialize(
-						gradient("Welcome " + s, getRandomElement(randomColors1), getRandomElement(randomColors2)));
+				: LegacyComponentSerializer.legacy('§')
+						.serialize(gradient(s, getRandomElement(randomColors1), getRandomElement(randomColors2)));
 
 	}
 

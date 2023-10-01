@@ -4,6 +4,7 @@ author: ${author}
 description: ${description}
 version: ${version}
 api-version: 1.17
+softdepend: [PlaceholderAPI]
 
 commands:
   deaths:

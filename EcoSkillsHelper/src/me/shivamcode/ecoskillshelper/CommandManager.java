@@ -29,16 +29,16 @@ public class CommandManager implements CommandExecutor, TabCompleter {
 	@Override
 	public boolean onCommand(CommandSender sender, Command cmd, String commandLabel, String[] args) {
 		if (!sender.hasPermission("esh.use")) {
-			Util.sendMessage(sender, "§cNo permission!");
+			Util.sendMessage(sender, "§cNo permission!", true);
 			return true;
 		}
 		if (cmd.getName().equalsIgnoreCase("eshelp")) {
 			if (args.length == 0) {
-				sender.sendMessage("§6--------------------");
-				sender.sendMessage("§b§lEcoSkillsHelper");
-				for (AbstractCommand c : cmds)
-					sender.sendMessage("  §b/eshelp " + c.getName() + " " + c.getArgs() + "§7 - " + c.getDescription());
-				sender.sendMessage("§6--------------------");
+				Util.sendMessage(sender, "§6--------------------");
+				Util.sendMessage(sender, "§b§lEcoSkillsHelper");
+				for (AbstractCommand c : cmds) Util.sendMessage(sender,
+						"  §b/eshelp " + c.getName() + " " + c.getArgs() + "§7 - " + c.getDescription());
+				Util.sendMessage(sender, "§6--------------------");
 				return true;
 			}
 
@@ -50,17 +50,17 @@ public class CommandManager implements CommandExecutor, TabCompleter {
 					c.run(sender, new ArrayList<>(a));
 				} catch (UsageException e) {
 					Util.sendMessage(sender,
-							"§cUsage: /eshelp " + c.getName() + " " + c.getArgs() + "§7 - " + c.getDescription());
+							"§cUsage: /eshelp " + c.getName() + " " + c.getArgs() + "§7 - " + c.getDescription(), true);
 				} catch (InvalidFieldException e) {
-					Util.sendMessage(sender, "§c" + e.getMessage() + "!");
+					Util.sendMessage(sender, "§c" + e.getMessage() + "!", true);
 				} catch (Exception e) {
-					Util.sendMessage(sender, "§cAn error has occurred: " + e.toString());
+					Util.sendMessage(sender, "§cAn error has occurred: " + e.toString(), true);
 					e.printStackTrace();
 				}
 				return true;
 			}
 
-			Util.sendMessage(sender, "§cInvalid command!");
+			Util.sendMessage(sender, "§cInvalid command!", true);
 		}
 
 		return true;
@@ -70,8 +70,7 @@ public class CommandManager implements CommandExecutor, TabCompleter {
 	public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
 
 		if (command.getName().equalsIgnoreCase("eshelp") && sender.hasPermission("esh.use")) {
-			if (args.length == 1)
-				return cmds.stream().map(v -> v.getName()).collect(Collectors.toList());
+			if (args.length == 1) return cmds.stream().map(v -> v.getName()).collect(Collectors.toList());
 			else if (args.length > 1) {
 				var newArgs = new ArrayList<String>(Arrays.asList(args));
 				newArgs.remove(0);

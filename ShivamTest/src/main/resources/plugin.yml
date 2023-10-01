@@ -1,0 +1,13 @@
+name: ${name}
+main: ${mainClass}
+author: ${author}
+description: ${description}
+version: ${version}
+api-version: 1.17
+depend: [ProtocolLib]
+
+commands:
+  shivamtest:
+    usage: /shivamtest
+    description: Shivam test
+    aliases: [st, stest]

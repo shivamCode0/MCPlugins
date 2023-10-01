@@ -2,6 +2,7 @@ package me.shivamcode.ecoskillshelper.commands;
 
 import java.util.List;
 
+import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
@@ -23,9 +24,11 @@ public class StatsCommand extends AbstractCommand {
 	public void run(CommandSender sender, List<String> args) throws UsageException, InvalidFieldException {
 		if (args.size() != 1) throw new UsageException();
 
-		Player p = Util.getPlayer(args.get(0));
+		var p = Bukkit.getOfflinePlayer(args.get(0));
+		if (!(p.hasPlayedBefore())) throw new InvalidFieldException("player");
 
-		Util.sendMessage(sender, "§bStats for §r" + p.getDisplayName() + "§r:");
+		Util.sendMessage(sender,
+				"§bStats for §r" + (p.isOnline() ? ((Player) p).getDisplayName() : p.getName()) + "§r:");
 		var api = EcoSkillsAPI.getInstance();
 		for (var s : Stats.values()) Util.sendMessage(sender, "  " + s.name + "§r: " + api.getStatLevel(p, s));
 

@@ -24,6 +24,10 @@ public class Main extends JavaPlugin implements Listener {
 		u.setup(this);
 		Bukkit.getLogger().info("Enabled Deaths");
 		Bukkit.getServer().getPluginManager().registerEvents(this, this);
+
+		// Small check to make sure that PlaceholderAPI is installed
+		if (Bukkit.getPluginManager().getPlugin("PlaceholderAPI") != null) new SomeExpansion(this).register();
+
 	}
 
 	@EventHandler
@@ -58,14 +62,12 @@ public class Main extends JavaPlugin implements Listener {
 
 		if (cmd.getName().equalsIgnoreCase("deaths")) {
 			if (args.length == 0) {
-				if (s instanceof Player)
-					u.sendDeathInfo(s, (Player) s);
+				if (s instanceof Player) u.sendDeathInfo(s, (Player) s);
 				else s.sendMessage("§cUsage: /deaths <player>");
 
 			} else if (args.length == 1) {
 				if (!s.hasPermission("deaths.others")) {
-					if (s instanceof Player)
-						u.sendDeathInfo(s, (Player) s);
+					if (s instanceof Player) u.sendDeathInfo(s, (Player) s);
 					else s.sendMessage("§cYou don't have permission to view other players' deaths.");
 				} else {
 					Player p = null;
@@ -74,8 +76,7 @@ public class Main extends JavaPlugin implements Listener {
 					} catch (Exception e) {
 						s.sendMessage("§cThat player could not be found.");
 					}
-					if (p != null)
-						u.sendDeathInfo(s, p);
+					if (p != null) u.sendDeathInfo(s, p);
 					else s.sendMessage("§cThat player could not be found.");
 				}
 			} else if (args.length > 1) s.sendMessage("§cUsage: /deaths <player>");

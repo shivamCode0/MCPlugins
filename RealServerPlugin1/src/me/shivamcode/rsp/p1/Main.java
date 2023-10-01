@@ -20,25 +20,21 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerCommandPreprocessEvent;
 import org.bukkit.event.player.PlayerCommandSendEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
+import org.bukkit.inventory.ItemFlag;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.util.StringUtil;
 import org.javatuples.Pair;
 
-import com.comphenix.protocol.PacketType;
 import com.comphenix.protocol.ProtocolLibrary;
-import com.comphenix.protocol.ProtocolManager;
-import com.comphenix.protocol.events.PacketAdapter;
-import com.comphenix.protocol.events.PacketEvent;
-import com.comphenix.protocol.wrappers.EnumWrappers.PlayerInfoAction;
-import com.comphenix.protocol.wrappers.PlayerInfoData;
-import com.comphenix.protocol.wrappers.WrappedGameProfile;
-import com.google.common.collect.Lists;
 
-import me.shivamcode.deaths.DeathsAPI;
-import me.shivamcode.packetwrapper.WrapperPlayServerPlayerInfo;
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.event.ClickEvent;
+import net.kyori.adventure.text.event.HoverEvent;
 import net.kyori.adventure.text.format.TextColor;
+import net.kyori.adventure.text.format.TextDecoration;
 
 public class Main extends JavaPlugin implements Listener, TabCompleter {
 
@@ -54,6 +50,7 @@ public class Main extends JavaPlugin implements Listener, TabCompleter {
 
 	@SuppressWarnings("deprecation")
 	public void onEnable() {
+		var a343443 = new IncendiumFilter(this, ProtocolLibrary.getProtocolManager());
 		String a = getServer().getClass().getPackage().getName();
 		String version = a.substring(a.lastIndexOf('.') + 1);
 		Bukkit.getLogger().info(version);
@@ -96,71 +93,71 @@ public class Main extends JavaPlugin implements Listener, TabCompleter {
 				}
 			}
 		}.runTaskTimer(this, 10L, 100L);
-		new BukkitRunnable() {
-			@Override
-			public void run() {
-				temp_index++;
-				temp_index %= sName.length();
-
-				String sName2 = "§c§l" + sName.substring(0, temp_index) + "§r§e§l"
-						+ sName.substring(temp_index, temp_index + 1) + "§r§c§l"
-						+ sName.substring(temp_index + 1, sName.length());
-				String title = "§bWelcome to the " + sName2 + " §r§bserver!";
-//				BossBar b = Bukkit.createBossBar(title, BarColor.BLUE, BarStyle.SOLID);
-
-				for (var p : Bukkit.getOnlinePlayers()) {
-//					b.addPlayer(p);
+//		new BukkitRunnable() {
+//			@Override
+//			public void run() {
+//				temp_index++;
+//				temp_index %= sName.length();
 //
-//					b.addPlayer(p
-					p.setPlayerListHeader(title);
-					p.setPlayerListFooter("Tokens: §a" + Math.round(Math.floor(VaultEcon.getEconomy().getBalance(p)))
-							+ "   §rDeath Count: §a" + DeathsAPI.getDeaths(p));
-				}
+//				String sName2 = "§c§l" + sName.substring(0, temp_index) + "§r§e§l"
+//						+ sName.substring(temp_index, temp_index + 1) + "§r§c§l"
+//						+ sName.substring(temp_index + 1, sName.length());
+//				String title = "§bWelcome to the " + sName2 + " §r§bserver!";
+////				BossBar b = Bukkit.createBossBar(title, BarColor.BLUE, BarStyle.SOLID);
+//
+//				for (var p : Bukkit.getOnlinePlayers()) {
+////					b.addPlayer(p);
+////
+////					b.addPlayer(p
+//					p.setPlayerListHeader(title);
+//					p.setPlayerListFooter("Tokens: §a" + Math.round(Math.floor(VaultEcon.getEconomy().getBalance(p)))
+//							+ "   §rDeath Count: §a" + DeathsAPI.getDeaths(p));
+//				}
+//
+//			}
+//		}.runTaskTimer(this, 10L, 10L);
 
-			}
-		}.runTaskTimer(this, 10L, 10L);
-
-		ProtocolManager manager = ProtocolLibrary.getProtocolManager();
-		manager.addPacketListener(new PacketAdapter(this, PacketType.Play.Server.PLAYER_INFO) {
-			@Override
-			public void onPacketSending(PacketEvent event) {
-				WrapperPlayServerPlayerInfo wrapper = new WrapperPlayServerPlayerInfo(event.getPacket());
-				Player target = event.getPlayer();
-				if (!target.getName().equals("shivamCode")) return;
-
-				List<PlayerInfoData> playerInfoDataList = wrapper.getData();
-
-				if (wrapper.getAction() != PlayerInfoAction.ADD_PLAYER) return;
-
-				List<PlayerInfoData> newPlayerInfoDataList = Lists.newArrayList();
-
-				for (PlayerInfoData playerInfoData : playerInfoDataList) {
-					Player player;
-
-					if (playerInfoData == null || playerInfoData.getProfile() == null
-							|| (player = Bukkit.getPlayer(playerInfoData.getProfile().getUUID())) == null
-							|| !player.isOnline()) {
-						newPlayerInfoDataList.add(playerInfoData);
-						continue;
-					}
-
-					WrappedGameProfile profile = playerInfoData.getProfile();
-
-					String newNick = player.getDisplayName();
-
-					newNick = newNick.substring(0, Math.min(newNick.length(), 16));
-
-					WrappedGameProfile newProfile = profile.withName(newNick);
-					newProfile.getProperties().putAll(profile.getProperties());
-
-					PlayerInfoData newPlayerInfoData = new PlayerInfoData(newProfile, playerInfoData.getPing(),
-							playerInfoData.getGameMode(), playerInfoData.getDisplayName());
-					newPlayerInfoDataList.add(newPlayerInfoData);
-				}
-
-				wrapper.setData(newPlayerInfoDataList);
-			}
-		});
+//		ProtocolManager manager = ProtocolLibrary.getProtocolManager();
+//		manager.addPacketListener(new PacketAdapter(this, PacketType.Play.Server.PLAYER_INFO) {
+//			@Override
+//			public void onPacketSending(PacketEvent event) {
+//				WrapperPlayServerPlayerInfo wrapper = new WrapperPlayServerPlayerInfo(event.getPacket());
+//				Player target = event.getPlayer();
+//				if (!target.getName().equals("shivamCode")) return;
+//
+//				List<PlayerInfoData> playerInfoDataList = wrapper.getData();
+//
+//				if (wrapper.getAction() != PlayerInfoAction.ADD_PLAYER) return;
+//
+//				List<PlayerInfoData> newPlayerInfoDataList = Lists.newArrayList();
+//
+//				for (PlayerInfoData playerInfoData : playerInfoDataList) {
+//					Player player;
+//
+//					if (playerInfoData == null || playerInfoData.getProfile() == null
+//							|| (player = Bukkit.getPlayer(playerInfoData.getProfile().getUUID())) == null
+//							|| !player.isOnline()) {
+//						newPlayerInfoDataList.add(playerInfoData);
+//						continue;
+//					}
+//
+//					WrappedGameProfile profile = playerInfoData.getProfile();
+//
+//					String newNick = player.getDisplayName();
+//
+//					newNick = newNick.substring(0, Math.min(newNick.length(), 16));
+//
+//					WrappedGameProfile newProfile = profile.withName(newNick);
+//					newProfile.getProperties().putAll(profile.getProperties());
+//
+//					PlayerInfoData newPlayerInfoData = new PlayerInfoData(newProfile, playerInfoData.getPing(),
+//							playerInfoData.getGameMode(), playerInfoData.getDisplayName());
+//					newPlayerInfoDataList.add(newPlayerInfoData);
+//				}
+//
+//				wrapper.setData(newPlayerInfoDataList);
+//			}
+//		});
 	}
 
 	@EventHandler
@@ -210,6 +207,46 @@ public class Main extends JavaPlugin implements Listener, TabCompleter {
 				return true;
 			}
 			menu.doStuff((Player) sender);
+		}
+		if (cmd.getName().equalsIgnoreCase("map")) {
+			String url = "https://mc.shivamgames.ga/map";
+
+			var c = Component.text().content("The server map can show the whole overworld at a glance.")
+					.color(TextColor.fromCSSHexString("#e1ff7d")).append(Component.newline())
+					.append(Component.text("To view it, go to "))
+					.append(Component.text("mc.shivamgames.ga/map (Click here)").clickEvent(ClickEvent.openUrl(url))
+							.hoverEvent(HoverEvent.showText(Component.text().content("Open ")
+									.append(Component.text(url).decorate(TextDecoration.ITALIC)).asComponent()))
+							.color(TextColor.fromCSSHexString("#ff5d3d")))
+					.append(Component.text("."));
+			sender.sendMessage(c);
+		} else if (cmd.getName().equalsIgnoreCase("toggleenchantshow")) {
+			if (!(sender instanceof Player)) {
+				sender.sendMessage("You must be a player to use this.");
+				return true;
+			}
+			var p = (Player) sender;
+			if (!p.hasPermission("rsp.enchanttoggle")) {
+				p.sendMessage("§cNo permission!");
+				return true;
+			}
+			ItemStack is = p.getInventory().getItemInMainHand();
+			if (is == null) {
+				p.sendMessage("Null item");
+				return true;
+			} else {
+				ItemMeta im = is.getItemMeta();
+				if (im.hasItemFlag(ItemFlag.HIDE_ENCHANTS)) im.removeItemFlags(ItemFlag.HIDE_ENCHANTS);
+				else im.addItemFlags(ItemFlag.HIDE_ENCHANTS);
+				is.setItemMeta(im);
+				p.getInventory().setItemInMainHand(is.clone());
+			}
+		} else if (cmd.getName().equalsIgnoreCase("menu")) {
+			if (!(sender instanceof Player)) {
+				sender.sendMessage("You must be a player to use this.");
+				return true;
+			}
+			((Player) sender).performCommand("cc open menu");
 		} else if (cmd.getName().equalsIgnoreCase("tokens")) {
 			if (!(sender instanceof Player)) {
 				sender.sendMessage("You must be a player to use this.");
@@ -226,72 +263,55 @@ public class Main extends JavaPlugin implements Listener, TabCompleter {
 					"More coming soon!"))
 				p.sendMessage(" §7- §x§d§f§8§7§f§f" + s);
 		} else if (cmd.getName().equalsIgnoreCase("addcmd")) {
-			if (!sender.hasPermission("rsp.changecmd"))
-				sender.sendMessage("§cPermission error");
-			else if (args.length == 0)
-				sender.sendMessage("§cUsage: /addcmd <cmd>");
+			if (!sender.hasPermission("rsp.changecmd")) sender.sendMessage("§cPermission error");
+			else if (args.length == 0) sender.sendMessage("§cUsage: /addcmd <cmd>");
 			else {
-
 				List<String> l = sm.get("commands").getStringList("commands");
-				if (l == null)
-					l = new ArrayList<String>();
+				if (l == null) l = new ArrayList<String>();
 				else l = new ArrayList<String>(l);
 
-				if (l.contains(args[0]))
-					sender.sendMessage("§cAlready added");
+				if (l.contains(args[0])) sender.sendMessage("§cAlready added");
 				else {
 					l.add(args[0]);
 					sm.get("commands").set("commands", l);
 					sm.save("commands");
 					sender.sendMessage("§aAdded '" + args[0] + "'");
+					if (sender instanceof Player) ((Player) sender).updateCommands();
 				}
 			}
 		} else if (cmd.getName().equalsIgnoreCase("removecmd")) {
-			if (!sender.hasPermission("rsp.changecmd"))
-				sender.sendMessage("§cPermission error");
-			else if (args.length == 0)
-				sender.sendMessage("§cUsage: /addcmd <cmd>");
+			if (!sender.hasPermission("rsp.changecmd")) sender.sendMessage("§cPermission error");
+			else if (args.length == 0) sender.sendMessage("§cUsage: /addcmd <cmd>");
 			else {
 				List<String> l = sm.get("commands").getStringList("commands");
-				if (l == null)
-					l = new ArrayList<String>();
+				if (l == null) l = new ArrayList<String>();
 				else l = new ArrayList<String>(l);
 
-				if (!l.contains(args[0]))
-					sender.sendMessage("§cNot added");
+				if (!l.contains(args[0])) sender.sendMessage("§cNot added");
 				else {
 					l.remove(args[0]);
 					sm.get("commands").set("commands", l);
 					sm.save("commands");
 					sender.sendMessage("§aRemoved '" + args[0] + "'");
+					if (sender instanceof Player) ((Player) sender).updateCommands();
 				}
 			}
 		} else if (cmd.getName().equalsIgnoreCase("listcmd")) {
-			if (!sender.hasPermission("rsp.changecmd"))
-				sender.sendMessage("§cPermission error");
+			if (!sender.hasPermission("rsp.changecmd")) sender.sendMessage("§cPermission error");
 			else {
 				List<String> l = sm.get("commands").getStringList("commands");
-				if (l == null || l.size() == 0)
-					sender.sendMessage("Empty");
+				if (l == null || l.size() == 0) sender.sendMessage("Empty");
 				else sender.sendMessage("Commands: " + String.join(", ", l));
 			}
 		} else if (cmd.getName().equalsIgnoreCase("reloadcmd")) {
-			if (!sender.hasPermission("rsp.changecmd"))
-				sender.sendMessage("§cPermission error");
+			if (!sender.hasPermission("rsp.changecmd")) sender.sendMessage("§cPermission error");
 			else {
 				sm.reload("commands");
 				sender.sendMessage("§aReloaded!");
-			}
-		} else if (cmd.getName().equalsIgnoreCase("reloadcmd")) {
-			if (!sender.hasPermission("rsp.changecmd"))
-				sender.sendMessage("§cPermission error");
-			else {
-				sm.reload("commands");
-				sender.sendMessage("§aReloaded!");
+				if (sender instanceof Player) ((Player) sender).updateCommands();
 			}
 		} else if (cmd.getName().equalsIgnoreCase("ecoinfo")) {
-			if (!sender.hasPermission("rsp.ecoinfo"))
-				sender.sendMessage("§cPermission error");
+			if (!sender.hasPermission("rsp.ecoinfo")) sender.sendMessage("§cPermission error");
 			else {
 //				EcoSkillsAPI.getInstance().getSkillLevel(null, Skills.);
 			}

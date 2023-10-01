@@ -16,3 +16,14 @@ commands:
     usage: /tokens
     description: View how many tokens you have
     aliases: [token, tokenbal]
+  map:
+    usage: /map
+    description: View the map of the server
+    aliases: [servermap]
+  menu:
+    usage: /menu
+    description: View the server menu
+    aliases: [menu, servermenu]
+  toggleenchantshow:
+    usage: /toggleenchantshow
+    description: Toggle the showing of enchants on items
