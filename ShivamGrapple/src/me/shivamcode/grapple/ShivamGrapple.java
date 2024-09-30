@@ -57,7 +57,7 @@ public class ShivamGrapple extends JavaPlugin implements Listener {
 		int power = Integer.parseInt(i.getItemMeta().getLore().get(5).split(": ")[1]) - 1;
 //		p.sendMessage("Power: " + power);
 		if (onCooldown.contains(p) && !p.hasPermission("shivam.grapple.nocooldown")) {
-			p.sendMessage("§cThe grappling hook is on a cooldown of "
+			p.sendMessage("ï¿½cThe grappling hook is on a cooldown of "
 					+ (Math.round(((double) cooldown / 20d) * 100.0) / 100.0) + " seconds.");
 			e.setCancelled(true);
 			return;
@@ -134,7 +134,7 @@ public class ShivamGrapple extends JavaPlugin implements Listener {
 
 	public boolean onCommand(CommandSender sender, Command cmd, String commandLabel, String[] args) {
 		if (!(sender instanceof Player)) {
-			sender.sendMessage("§cYou are not a player.");
+			sender.sendMessage("ï¿½cYou are not a player.");
 			return false;
 		}
 		Player p = (Player) sender;
@@ -145,13 +145,13 @@ public class ShivamGrapple extends JavaPlugin implements Listener {
 				try {
 					int power = Integer.parseInt(args[0]) - 1;
 					if (!sender.hasPermission("shivam.grapple." + power)) {
-						sender.sendMessage("§cYou don't have the permission to get that power grappling hook.");
+						sender.sendMessage("ï¿½cYou don't have the permission to get that power grappling hook.");
 						return false;
 					}
 					boolean checkCooldown = !p.isOp();
 					boolean addToCooldown = true;
 //					if (checkCooldown && getghookcd.containsKey(p.getUniqueId())) {
-//						p.sendMessage("§8[§aServer§8] §cYou have to wait " + getghookcd.get(p.getUniqueId())
+//						p.sendMessage("ï¿½8[ï¿½aServerï¿½8] ï¿½cYou have to wait " + getghookcd.get(p.getUniqueId())
 //								+ " seconds before you get a grappling hook.");
 //						return false;
 //					} else if (addToCooldown) {
@@ -162,50 +162,50 @@ public class ShivamGrapple extends JavaPlugin implements Listener {
 
 					switch (power) {
 					case 1: {
-						gName = "§9Powerful Grappling Hook";
+						gName = "ï¿½9Powerful Grappling Hook";
 						break;
 					}
 					case 2: {
-						gName = "§5Very Powerful Grappling Hook";
+						gName = "ï¿½5Very Powerful Grappling Hook";
 						break;
 					}
 					case 3: {
-						gName = "§6Extremely Powerful Grappling Hook";
+						gName = "ï¿½6Extremely Powerful Grappling Hook";
 						break;
 					}
 					case 0:
 					default:
-						gName = "§aGrappling Hook";
+						gName = "ï¿½aGrappling Hook";
 					}
 					im.setDisplayName(gName);
-					im.setLore(Arrays.asList("§8You can use this to swing", "§8yourself into the air!", "§a",
-							"§c2 Second Cooldown", "§8Grappling Hook", "§cPower: " + (power + 1)));
+					im.setLore(Arrays.asList("ï¿½8You can use this to swing", "ï¿½8yourself into the air!", "ï¿½a",
+							"ï¿½c2 Second Cooldown", "ï¿½8Grappling Hook", "ï¿½cPower: " + (power + 1)));
 					im.addItemFlags(ItemFlag.HIDE_ENCHANTS);
 					is.setItemMeta(im);
 					is.addUnsafeEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 1);
 					p.getInventory().addItem(is);
-					p.sendMessage("§aYou got a grappling hook!");
+					p.sendMessage("ï¿½aYou got a grappling hook!");
 					return true;
 				} catch (Exception e) {
-					p.sendMessage("§cInvalid power.");
+					p.sendMessage("ï¿½cInvalid power.");
 				}
-			} else p.sendMessage("§cUsage: /" + cmd.getName() + " <power>");
+			} else p.sendMessage("ï¿½cUsage: /" + cmd.getName() + " <power>");
 		} else if (cmd.getName().equalsIgnoreCase("grapplecooldown")) {
 
 			if (args.length == 1) {
 				try {
 
 					if (!sender.hasPermission("shivam.grapple.cooldown")) {
-						sender.sendMessage("§cYou don't have the permission to change the cooldown.");
+						sender.sendMessage("ï¿½cYou don't have the permission to change the cooldown.");
 						return false;
 					}
 					int newC = Integer.parseInt(args[0]);
 					cooldown = newC;
 
 				} catch (Exception e) {
-					p.sendMessage("§cInvalid or error.");
+					p.sendMessage("ï¿½cInvalid or error.");
 				}
-			} else p.sendMessage("§cUsage: /" + cmd.getName() + " <power>");
+			} else p.sendMessage("ï¿½cUsage: /" + cmd.getName() + " <power>");
 		}
 
 		return false;

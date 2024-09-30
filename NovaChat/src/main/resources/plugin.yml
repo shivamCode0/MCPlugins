@@ -1,0 +1,43 @@
+name: ${name}
+main: ${mainClass}
+author: ${author}
+description: ${description}
+version: ${version}
+api-version: 1.21
+
+commands:
+  novachat:
+    description: NovaChat command
+    usage: /novachat <subcommand> [args]
+    aliases: [nc]
+    permission: novachat.admin
+  nquery:
+    description: Query NovaChat
+    usage: /nquery <query>
+    permission: novachat.admin
+
+permissions:
+  novachat.admin:
+    description: Allows access to all NovaChat commands
+    default: op
+  # uniqueranks.help:
+  #   description: Use the /uniqueranks commands
+  #   default: true
+  # uniqueranks.create:
+  #   description: Use the /createrank command
+  #   default: op
+  # uniqueranks.set:
+  #   description: Use the /setrank command
+  #   default: op
+  # uniqueranks.list:
+  #   description: Use the /listranks command
+  #   default: true
+  # uniqueranks.setprefix:
+  #   description: Use the /listranks command
+  #   default: op
+  # uniqueranks.delete:
+  #   description: Use the /deleterank command
+  #   default: op
+  # uniqueranks.reload:
+  #   description: Use the /rluniqueranks command
+  #   default: op

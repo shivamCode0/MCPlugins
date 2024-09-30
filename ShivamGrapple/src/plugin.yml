@@ -1,7 +1,7 @@
-name: ShivamGrapple
+name: GrapplingHooks
 main: me.shivamcode.grapple.ShivamGrapple
 author: shivamCode
-description: GrapplingHooks
+description: Adds grappling hooks with various power levels to your server
 version: 1.2
 api-version: 1.16
 
@@ -11,7 +11,6 @@ commands:
   grapplecooldown:
     usage: /grapplecooldown <cooldown in ticks>
 
-    
 permissions:
   shivam.grapple.*:
     description: Use the /grapple command
