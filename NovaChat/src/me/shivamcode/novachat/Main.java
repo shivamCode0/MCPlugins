@@ -23,36 +23,34 @@ public class Main extends JavaPlugin implements Listener {
 		config = Settings.getConfig("config");
 		data = Settings.getConfig("data");
 
-		AIClassifier.setup(Paths.get(this.getDataFolder().getAbsolutePath(), "onnx").toString());
-
 		Bukkit.getPluginManager().registerEvents(new Events(this), this);
 
 	}
 
 	@Override
 	public void onDisable() {
-		// Clean up the Llama model when the plugin is disabled
-		LlamaInference.close();
 	}
 
 	@Override
 	public boolean onCommand(CommandSender sender, Command cmd, String commandLabel, String[] args) {
 		switch (cmd.getName().toLowerCase()) {
-		case "novachat":
-			if (args.length == 0) sender.sendMessage(ChatColor.GOLD + "Novachat v" + version);
-			else sender.sendMessage(ChatColor.RED + "Usage: /novachat");
-			break;
-		case "nquery":
-			if (args.length == 0) {
-				sender.sendMessage(ChatColor.RED + "Usage: /nquery <message>");
-				return true;
-			}
-			String message = String.join(" ", args);
-//         Use this   LlamaInference.ask(message)
-			// tell user message is sent
-			sender.sendMessage(ChatColor.GREEN + "Message sent to Llama: " + message);
-			String result = AIClassifier.classifyText(message);
-			sender.sendMessage(ChatColor.GREEN + "Result: " + result);
+			case "novachat":
+				if (args.length == 0)
+					sender.sendMessage(ChatColor.GOLD + "Novachat v" + version);
+				else
+					sender.sendMessage(ChatColor.RED + "Usage: /novachat");
+				break;
+			case "nquery":
+				if (args.length == 0) {
+					sender.sendMessage(ChatColor.RED + "Usage: /nquery <message>");
+					return true;
+				}
+				String message = String.join(" ", args);
+				// Use this LlamaInference.ask(message)
+				// tell user message is sent
+				sender.sendMessage(ChatColor.GREEN + "Message sent to Llama: " + message);
+				var res = SentimentService.sentiment(message);
+				sender.sendMessage(ChatColor.GREEN + "Result: " + res);
 		}
 		return true;
 	}

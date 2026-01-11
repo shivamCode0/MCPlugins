@@ -99,99 +99,102 @@
 
 package me.shivamcode.novachat;
 
-import java.nio.file.Paths;
-import java.util.HashMap;
-import java.util.Map;
+// import java.nio.file.Paths;
+// import java.util.HashMap;
+// import java.util.Map;
 
-import ai.djl.huggingface.tokenizers.Encoding;
-import ai.djl.huggingface.tokenizers.HuggingFaceTokenizer;
-import ai.onnxruntime.OnnxTensor;
-import ai.onnxruntime.OrtEnvironment;
-import ai.onnxruntime.OrtException;
-import ai.onnxruntime.OrtSession;
+// import ai.djl.huggingface.tokenizers.Encoding;
+// import ai.djl.huggingface.tokenizers.HuggingFaceTokenizer;
+// import ai.onnxruntime.OnnxTensor;
+// import ai.onnxruntime.OrtEnvironment;
+// import ai.onnxruntime.OrtException;
+// import ai.onnxruntime.OrtSession;
 
+// public class AIClassifier {
+
+// 	private static OrtEnvironment env;
+// 	private static OrtSession session;
+// 	private static HuggingFaceTokenizer tokenizer;
+
+// 	public static void setup(String path) {
+// 		// Initialize the ONNX runtime environment
+// 		env = OrtEnvironment.getEnvironment();
+
+// 		// Load the ONNX model (update path to your ONNX model)
+// 		String modelPath = Paths.get(path, "model.onnx").toString();
+// 		try {
+// 			session = env.createSession(modelPath, new OrtSession.SessionOptions());
+// 		} catch (OrtException e) {
+// 			// TODO Auto-generated catch block
+// 			e.printStackTrace();
+// 		}
+
+// 		tokenizer = HuggingFaceTokenizer.newInstance("shahrukhx01/question-vs-statement-classifier");
+// 	}
+
+// // Method to classify text
+// 	public static String classifyText(String text) {
+// 		try { // Tokenize input text
+// 			Encoding tokenization = tokenizer.encode(text);
+
+// 			// Convert token ids to tensor (input ids)
+// 			long[] inputIds = tokenization.getIds();
+
+// 			// Create input tensor from token ids
+// 			OnnxTensor inputTensor;
+
+// 			inputTensor = OnnxTensor.createTensor(env, new long[][] { inputIds });
+
+// 			// Create a map for inputs, as ONNX models generally require named inputs
+// 			Map<String, OnnxTensor> inputs = new HashMap<>();
+// 			inputs.put("input_ids", inputTensor); // Assuming the model input is named "input_ids"
+
+// 			// Run the session to perform inference
+// 			OrtSession.Result results = session.run(inputs);
+
+// 			// Retrieve the output tensor (assuming the output is a single classification
+// 			// result)
+// 			float[][] output = (float[][]) results.get(0).getValue();
+
+// 			// Post-process the output to get the label with the highest score
+// 			int maxIndex = 0;
+// 			for (int i = 1; i < output[0].length; i++) {
+// 				if (output[0][i] > output[0][maxIndex]) {
+// 					maxIndex = i;
+// 				}
+// 			}
+
+// 			// Assuming you have predefined labels for your model, map the result to labels
+// 			String[] labels = { "LABEL_0", "LABEL_1" }; // Adjust based on your model
+// 			String predictedLabel = labels[maxIndex];
+
+// 			// Clean up resources
+// 			inputTensor.close();
+// 			results.close();
+
+// 			return predictedLabel;
+// 		} catch (OrtException e) {
+// 			// TODO Auto-generated catch block
+// 			e.printStackTrace();
+// 			return "Error: Unable to classify the input text.";
+// 		}
+
+// 	}
+
+// 	public static void cleanup() {
+// 		// Cleanup the ONNX runtime environment and session when no longer needed
+// 		try {
+// 			if (session != null) {
+// 				session.close();
+// 			}
+// 			if (env != null) {
+// 				env.close();
+// 			}
+// 		} catch (OrtException e) {
+// 			e.printStackTrace();
+// 		}
+// 	}
+// }
 public class AIClassifier {
-
-	private static OrtEnvironment env;
-	private static OrtSession session;
-	private static HuggingFaceTokenizer tokenizer;
-
-	public static void setup(String path) {
-		// Initialize the ONNX runtime environment
-		env = OrtEnvironment.getEnvironment();
-
-		// Load the ONNX model (update path to your ONNX model)
-		String modelPath = Paths.get(path, "model.onnx").toString();
-		try {
-			session = env.createSession(modelPath, new OrtSession.SessionOptions());
-		} catch (OrtException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
-
-		tokenizer = HuggingFaceTokenizer.newInstance("shahrukhx01/question-vs-statement-classifier");
-	}
-
-// Method to classify text
-	public static String classifyText(String text) {
-		try { // Tokenize input text
-			Encoding tokenization = tokenizer.encode(text);
-
-			// Convert token ids to tensor (input ids)
-			long[] inputIds = tokenization.getIds();
-
-			// Create input tensor from token ids
-			OnnxTensor inputTensor;
-
-			inputTensor = OnnxTensor.createTensor(env, new long[][] { inputIds });
-
-			// Create a map for inputs, as ONNX models generally require named inputs
-			Map<String, OnnxTensor> inputs = new HashMap<>();
-			inputs.put("input_ids", inputTensor); // Assuming the model input is named "input_ids"
-
-			// Run the session to perform inference
-			OrtSession.Result results = session.run(inputs);
-
-			// Retrieve the output tensor (assuming the output is a single classification
-			// result)
-			float[][] output = (float[][]) results.get(0).getValue();
-
-			// Post-process the output to get the label with the highest score
-			int maxIndex = 0;
-			for (int i = 1; i < output[0].length; i++) {
-				if (output[0][i] > output[0][maxIndex]) {
-					maxIndex = i;
-				}
-			}
-
-			// Assuming you have predefined labels for your model, map the result to labels
-			String[] labels = { "LABEL_0", "LABEL_1" }; // Adjust based on your model
-			String predictedLabel = labels[maxIndex];
-
-			// Clean up resources
-			inputTensor.close();
-			results.close();
-
-			return predictedLabel;
-		} catch (OrtException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-			return "Error: Unable to classify the input text.";
-		}
-
-	}
-
-	public static void cleanup() {
-		// Cleanup the ONNX runtime environment and session when no longer needed
-		try {
-			if (session != null) {
-				session.close();
-			}
-			if (env != null) {
-				env.close();
-			}
-		} catch (OrtException e) {
-			e.printStackTrace();
-		}
-	}
+	
 }

@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
   <groupId>me.shivamcode</groupId>
   <artifactId>novachat</artifactId>
@@ -36,14 +38,15 @@
           <exclude>plugin.yml</exclude>
         </excludes>
       </resource>
+
     </resources>
     <plugins>
       <plugin>
         <artifactId>maven-compiler-plugin</artifactId>
-        <version>3.8.1</version>
+        <version>3.11.0</version>
         <configuration>
-          <source>1.8</source>
-          <target>1.8</target>
+          <source>17</source>
+          <target>17</target>
         </configuration>
       </plugin>
       <!-- Sets the custom JARfile name (Project name without spaces is good) -->
@@ -53,9 +56,9 @@
         <version>2.4</version>
         <configuration>
           <finalName>${project.name}</finalName>
-           <archive>
-           <addMavenDescriptor>false</addMavenDescriptor>
-         </archive>
+          <archive>
+            <addMavenDescriptor>false</addMavenDescriptor>
+          </archive>
         </configuration>
       </plugin>
       <plugin>
@@ -66,32 +69,32 @@
           <encoding>UTF-8</encoding>
         </configuration>
       </plugin>
-     <plugin>
-            <groupId>org.apache.maven.plugins</groupId>
-            <artifactId>maven-surefire-plugin</artifactId>
-            <version>2.20</version>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <version>2.20</version>
+        <configuration>
+          <argLine>-Dfile.encoding=UTF-8</argLine>
+        </configuration>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-shade-plugin</artifactId>
+        <version>3.2.4</version>
+        <executions>
+          <execution>
+            <phase>package</phase>
+            <goals>
+              <goal>shade</goal>
+            </goals>
             <configuration>
-                <argLine>-Dfile.encoding=UTF-8</argLine>
+              <relocations>
+                <!-- Optional: You can relocate packages to avoid conflicts -->
+              </relocations>
             </configuration>
-        </plugin>
-          <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-shade-plugin</artifactId>
-                <version>3.2.4</version>
-                <executions>
-                    <execution>
-                        <phase>package</phase>
-                        <goals>
-                            <goal>shade</goal>
-                        </goals>
-                        <configuration>
-                            <relocations>
-                                <!-- Optional: You can relocate packages to avoid conflicts -->
-                            </relocations>
-                        </configuration>
-                    </execution>
-                </executions>
-            </plugin>
+          </execution>
+        </executions>
+      </plugin>
     </plugins>
   </build>
   <repositories>
@@ -100,52 +103,38 @@
       <id>spigot-repo</id>
       <url>https://hub.spigotmc.org/nexus/content/repositories/snapshots/</url>
     </repository>
-    
+
     <!--https://mvnrepository.com/ -->
-		<repository>
-		<id>mvnrepository</id>
-		<url>https://repo1.maven.org/maven2</url>
-		</repository>
+    <repository>
+      <id>mvnrepository</id>
+      <url>https://repo1.maven.org/maven2</url>
+    </repository>
+
+    <repository>
+      <id>papermc</id>
+      <url>https://repo.papermc.io/repository/maven-public/</url>
+    </repository>
+
+    <repository>
+      <id>jitpack.io</id>
+      <url>https://jitpack.io</url>
+    </repository>
   </repositories>
   <dependencies>
-		<!--This adds the Spigot API artifact to the build -->
     <dependency>
-      <groupId>org.spigotmc</groupId>
-      <artifactId>spigot-api</artifactId>
-      <version>1.18.1-R0.1-SNAPSHOT</version>
+      <groupId>com.github.apanimesh061</groupId>
+      <artifactId>VaderSentimentJava</artifactId>
+      <version>v1.1.1</version>
+    </dependency>
+    <!--This
+    adds the Spigot API artifact to the build -->
+    <dependency>
+      <groupId>io.papermc.paper</groupId>
+      <artifactId>paper-api</artifactId>
+      <version>1.21.6-R0.1-SNAPSHOT</version>
       <scope>provided</scope>
     </dependency>
-    <dependency>
-    <groupId>de.kherud</groupId>
-    <artifactId>llama</artifactId>
-    <version>3.4.1</version>
-</dependency>
 
-		<!-- DJL Core API -->
-    <dependency>
-        <groupId>ai.djl</groupId>
-        <artifactId>api</artifactId>
-        <version>0.30.0</version>
-    </dependency>
-<!-- https://mvnrepository.com/artifact/ai.djl/model-zoo -->
-<dependency>
-    <groupId>ai.djl</groupId>
-    <artifactId>model-zoo</artifactId>
-    <version>0.30.0</version>
-</dependency>
-
-		<!-- DJL Hugging Face for loading transformer models -->
-<!-- https://mvnrepository.com/artifact/ai.djl.huggingface/tokenizers -->
-<dependency>
-    <groupId>ai.djl.huggingface</groupId>
-    <artifactId>tokenizers</artifactId>
-    <version>0.30.0</version>
-</dependency>
-<dependency>
-    <groupId>com.microsoft.onnxruntime</groupId>
-    <artifactId>onnxruntime</artifactId>
-    <version>1.19.2</version>
-</dependency>
 
   </dependencies>
 </project>
